@@ -6,6 +6,14 @@ header:
   overlay_color: "#333"
 
 feature_row:
+  - image_path: /assets/images/Portfolio/Guildrun.jpg
+    alt: "Guildrun"
+    title: "Guildrun"
+    excerpt: >-
+        **Build a simple team into an unstoppable force and crush waves of monsters** in this PvE autobattler roguelike. 
+    url: https://store.steampowered.com/app/3669200/Guildrun/
+    btn_label: "Steam"
+    btn_class: "btn--primary"
   - image_path: /assets/images/Portfolio/ElementalRaiders.jpg
     alt: "Elemental Raiders"
     title: "Elemental Raiders"
