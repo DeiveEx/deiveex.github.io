@@ -71,7 +71,7 @@ Normal **Markdown** goes here.
   </div>
   ```
 
-The new post shows up on the home page, the archive, the categories page, the RSS feed and in search without any extra step.
+The new post shows up on the archive, the categories page, the RSS feed and in search without any extra step. Its `banner.image`, if it has one, is also the picture on its card in the archive and categories lists.
 
 ## Add or edit a portfolio project
 
@@ -97,7 +97,7 @@ img: ./cover.jpg
 img_alt: "My Game"
 type: personal        # commercial | personal | tools | jam (used by the portfolio filter)
 order: 2              # position in the grid, lowest first
-featured: true        # also show it on the home page (optional)
+featured: true        # also show it in "Selected Work" on the home page (optional; keep 4 featured for an even grid)
 tags: [Roguelike, Multiplayer]
 trailer: https://youtu.be/...   # optional, see below
 facts:                # optional box next to the text; every line is optional

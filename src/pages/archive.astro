@@ -1,31 +1,23 @@
 ---
 import Hero from '../components/Hero.astro';
-import PostList from '../components/PostList.astro';
+import PostBrowser from '../components/PostBrowser.astro';
 import { pageTitle, SITE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getPosts } from '../lib/posts';
 
 const posts = await getPosts();
+const yearOf = (post: (typeof posts)[number]) => String(post.data.date.getUTCFullYear());
 
-// Group posts by year, newest year first (posts are already sorted newest first).
-const years = new Map<number, typeof posts>();
-for (const post of posts) {
-	const year = post.data.date.getUTCFullYear();
-	years.set(year, [...(years.get(year) ?? []), post]);
-}
+// One filter button per year, newest first (posts are already sorted newest first).
+const counts = new Map<string, number>();
+for (const post of posts) counts.set(yearOf(post), (counts.get(yearOf(post)) ?? 0) + 1);
+const filters = [...counts].map(([year, count]) => ({ key: year, label: year, count }));
 ---
 
 <BaseLayout title={pageTitle('Archive')} description={`All posts by ${SITE.name}`}>
 	<main class="wrapper stack gap-10 page">
 		<Hero title="Archive" tagline="Every post, newest first." align="start" />
-		{
-			[...years].map(([year, yearPosts]) => (
-				<section class="stack gap-4">
-					<h2 id={String(year)}>{year}</h2>
-					<PostList posts={yearPosts} />
-				</section>
-			))
-		}
+		<PostBrowser posts={posts} filters={filters} keysOf={(post) => [yearOf(post)]} yearHeadings label="Filter posts by year" />
 	</main>
 </BaseLayout>
 
@@ -33,9 +25,5 @@ for (const post of posts) {
 	.page {
 		max-width: 50rem;
 		padding-bottom: 5rem;
-	}
-
-	h2 {
-		font-size: var(--text-xl);
 	}
 </style>
