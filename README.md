@@ -141,7 +141,7 @@ Each link is set only once there.
 
 ## Your CV
 
-The "Download my CV" button in the contact block on the home and about pages offers the PDF in **`public/cv/`**.
+The "Download my CV" button in the "Interested in working together?" block (home, about, portfolio and every project page) offers the PDF in **`public/cv/`**.
 
 - **Any file name works.** If the folder has several PDFs, the one whose name sorts last is used, so date-prefixed names pick the newest: `2026-12-CV.pdf` wins over `2025-06-CV.pdf`. File dates aren't used.
 - **Visitors download it under its own file name**, so name the file the way you want it saved.

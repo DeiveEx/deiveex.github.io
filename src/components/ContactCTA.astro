@@ -4,13 +4,9 @@ import { getCvUrl } from '../lib/cv';
 import CallToAction from './CallToAction.astro';
 import Icon from './Icon.astro';
 
-interface Props {
-	/** Also offer the CV download (used on the home and about pages). */
-	cv?: boolean;
-}
-
-// The CV button only shows when public/cv/ has a PDF, so the site never links to a missing file.
-const cvUrl = Astro.props.cv ? getCvUrl() : undefined;
+// The CV button shows on every page with this block, as long as public/cv/ has a PDF,
+// so the site never links to a missing file.
+const cvUrl = getCvUrl();
 ---
 
 <aside>
