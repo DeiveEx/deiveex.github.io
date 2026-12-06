@@ -8,7 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title={pageTitle('About')} description={`About ${SITE.name}, ${SITE.description}`}>
 	<div class="stack gap-20">
 		<main class="wrapper about">
-			<Hero title="About" tagline="Thanks for stopping by! Here's a bit about me and my background.">
+			<Hero title="About" tagline="Thanks for stopping by! Here's a bit about me and my background." wide>
 				<img class="portrait" width="954" height="960" src={SITE.portrait} alt={`Photo of ${SITE.name}`} />
 			</Hero>
 
@@ -106,8 +106,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			grid-template-columns: 1fr 60% 1fr;
 		}
 
+		/* The header spans the whole page width, like the other pages' intros. */
 		.about > :global(:first-child) {
-			grid-column-start: 2;
+			grid-column: 1 / -1;
 		}
 
 		section {
