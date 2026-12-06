@@ -4,6 +4,7 @@ description: "Build a simple team into an unstoppable force and crush waves of m
 img: ./cover.jpg
 img_alt: "Guildrun"
 order: 1
+featured: true
 tags:
   - Autobattler
   - Roguelike
