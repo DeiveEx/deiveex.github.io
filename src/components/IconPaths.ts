@@ -41,5 +41,6 @@ export const iconPaths = {
 	'magnifying-glass': `<circle cx="112" cy="112" r="80" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m168.6 168.6 55.4 55.4"/>`,
 	'game-controller': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M152 108h32m-16-16v32M72 108h32M88 92v32"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M172 56H84a52 52 0 0 0-51.2 43l-16.4 84a28 28 0 0 0 47.2 24.6L104 164h48l40.4 43.6a28 28 0 0 0 47.2-24.6l-16.4-84A52 52 0 0 0 172 56Z"/>`,
 	sparkle: `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m128 32 22 74 74 22-74 22-22 74-22-74-74-22 74-22Z"/>`,
+	x: `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M200 56 56 200M200 200 56 56"/>`,
 	article: `<rect width="192" height="160" x="32" y="48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" rx="8"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M80 96h96m-96 32h96m-96 32h96"/>`,
 };
