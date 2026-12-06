@@ -22,7 +22,7 @@ const cvUrl = Astro.props.cv ? getCvUrl() : undefined;
 		</CallToAction>
 		{
 			cvUrl && (
-				<CallToAction href={cvUrl} variant="secondary" download={SITE.cvDownloadName}>
+				<CallToAction href={cvUrl} variant="secondary" download>
 					Download my CV
 					<Icon icon="download-simple" size="1.2em" />
 				</CallToAction>
