@@ -81,24 +81,26 @@ if (trailer && !trailerId) {
 						)
 					}
 					<div class:list={['details', { 'has-facts': facts }]}>
-						<div class="prose" data-pagefind-body>
-							<Content />
+						<div class="stack gap-10 body">
+							<div class="prose" data-pagefind-body>
+								<Content />
+							</div>
+							<Gallery project={entry.id} />
+							{
+								entry.data.links.length > 0 && (
+									<div class="link-buttons">
+										{entry.data.links.map(({ label, url }) => (
+											<CallToAction href={url}>
+												{label}
+												<Icon icon="arrow-right" size="1.2em" />
+											</CallToAction>
+										))}
+									</div>
+								)
+							}
 						</div>
 						{facts && <ProjectFacts facts={facts} />}
 					</div>
-					<Gallery project={entry.id} />
-					{
-						entry.data.links.length > 0 && (
-							<div class="link-buttons">
-								{entry.data.links.map(({ label, url }) => (
-									<CallToAction href={url}>
-										{label}
-										<Icon icon="arrow-right" size="1.2em" />
-									</CallToAction>
-								))}
-							</div>
-						)
-					}
 				</div>
 			</main>
 		</div>
@@ -150,10 +152,15 @@ if (trailer && !trailerId) {
 		background: #000;
 	}
 
+	/* On phones the facts box comes first, above the text. */
 	.details {
 		display: flex;
 		flex-direction: column-reverse;
 		gap: 2rem;
+	}
+
+	.body {
+		min-width: 0;
 	}
 
 	.prose {
@@ -173,11 +180,18 @@ if (trailer && !trailerId) {
 			justify-content: flex-start;
 		}
 
-		/* Text and facts side by side; the facts box sits on the right. */
+		/* The facts box is a right-hand sidebar beside the text, gallery and links, so a long
+		   facts box doesn't push the gallery down. It stays in view while scrolling. */
 		.details.has-facts {
 			display: grid;
-			grid-template-columns: 1fr 18rem;
+			grid-template-columns: 1fr 17rem;
 			align-items: start;
+			gap: 2.5rem;
+		}
+
+		.details.has-facts > :global(.facts) {
+			position: sticky;
+			top: 2rem;
 		}
 	}
 </style>
