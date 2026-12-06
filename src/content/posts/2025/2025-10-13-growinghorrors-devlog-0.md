@@ -1,6 +1,5 @@
 ---
 title: "Growing Horrors - Devlog 0"
-date: 2025-10-13 23:00:00-0000
 categories: [announcement, my-games, development, games, devlog, growing-horrors]
 excerpt: "Starting a Devlog!"
 banner:

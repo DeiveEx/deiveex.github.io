@@ -1,6 +1,5 @@
 ---
 title: "I won a Games Contest!"
-date: 2025-06-20 13:00:00-0000
 categories: [my-games, development, contest, games]
 excerpt: "My game concept Growing Horrors is one of the winners of the Rising Tide Challenge by Blue Ocean Games!"
 banner:

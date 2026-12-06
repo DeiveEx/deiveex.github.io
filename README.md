@@ -31,13 +31,13 @@ The preview server shows the site as it was at the last build, so rebuild it aft
 
 1. Create `src/content/posts/<year>/YYYY-MM-DD-my-post.md`. The file must end in `.md`.
    - The file name becomes the URL: `/posts/YYYY-MM-DD-my-post/`.
+   - The date at the start of the file name is the post's date, and posts are listed in file-name order, so there's no date to write in the post itself. If a file name doesn't start with a valid date, `npm run build` stops and says which file.
    - Don't rename a post after publishing it, because that breaks its URL.
 2. Start the file with:
 
 ```yaml
 ---
 title: "My Post Title"
-date: 2026-12-10 12:00:00-0000
 categories: [my-games, development, devlog]
 excerpt: "One plain-text line shown under the title and in post lists."
 banner:                                   # optional, remove it for a plain header

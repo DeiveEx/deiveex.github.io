@@ -1,14 +1,14 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { Post } from '../lib/posts';
 import PostCard from './PostCard.astro';
 
 interface Props {
 	/** All posts, newest first. */
-	posts: CollectionEntry<'posts'>[];
+	posts: Post[];
 	/** Filter buttons: `key` is matched against each post's keys and used as the URL hash. */
 	filters: { key: string; label: string; count: number }[];
 	/** The filter keys of one post, such as its year or its categories. */
-	keysOf: (post: CollectionEntry<'posts'>) => string[];
+	keysOf: (post: Post) => string[];
 	/** Show a heading before each year's posts. */
 	yearHeadings?: boolean;
 	/** Accessible name of the filter button group. */

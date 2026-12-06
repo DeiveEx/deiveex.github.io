@@ -1,6 +1,5 @@
 ---
 title: "Growing Horrors - Devlog 0 - Part 2"
-date: 2025-10-14 12:00:00-0000
 categories: [announcement, my-games, development, games, devlog, growing-horrors]
 excerpt: "Rising Tide Challenge!"
 banner:

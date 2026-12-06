@@ -1,13 +1,13 @@
 ---
-import { type CollectionEntry, render } from 'astro:content';
+import { render } from 'astro:content';
 
 import PostBanner from '../../components/PostBanner.astro';
 import { pageTitle } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPosts } from '../../lib/posts';
+import { getPosts, type Post } from '../../lib/posts';
 
 interface Props {
-	post: CollectionEntry<'posts'>;
+	post: Post;
 }
 
 export async function getStaticPaths() {

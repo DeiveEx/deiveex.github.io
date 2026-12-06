@@ -54,7 +54,6 @@ export const collections = {
 		}),
 		schema: z.object({
 			title: z.string(),
-			date: z.coerce.date(),
 			categories: z.array(z.string()).default([]),
 			excerpt: z.string().optional(),
 			/** Banner at the top of the post: an image with a dark overlay, or a flat color. */

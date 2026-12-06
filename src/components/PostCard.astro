@@ -1,9 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { formatDate, postUrl } from '../lib/posts';
+import { formatDate, type Post, postUrl } from '../lib/posts';
 
 interface Props {
-	post: CollectionEntry<'posts'>;
+	post: Post;
 }
 
 const { id, data } = Astro.props.post;
