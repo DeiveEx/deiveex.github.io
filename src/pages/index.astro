@@ -9,14 +9,18 @@ import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import Pill from '../components/Pill.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
+import PostList from '../components/PostList.astro';
 import Skills from '../components/Skills.astro';
+import { SITE } from '../consts';
 // Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPosts } from '../lib/posts';
 
-// Content Fetching: the featured projects, in portfolio order
 const projects = (await getCollection('projects'))
 	.filter((project) => project.data.featured)
 	.sort((a, b) => a.data.order - b.data.order);
+
+const latestPosts = (await getPosts()).slice(0, 3);
 
 // Full Astro Component Syntax:
 // https://docs.astro.build/basics/astro-components/
@@ -27,28 +31,28 @@ const projects = (await getCollection('projects'))
 		<div class="wrapper stack gap-8 lg:gap-20">
 			<header class="hero">
 				<Hero
-					title="Hello, my name is Jeanine White"
-					tagline="I am a Creative Developer who is currently based in Portland, Oregon."
+					title={`Hello, my name is ${SITE.name}`}
+					tagline="I'm a game developer with experience in desktop, mobile and console development, based in São Paulo, Brazil."
 					align="start"
 				>
 					<div class="roles">
 						<Pill>
-							<Icon icon="code" size="1.33em" /> Developer
+							<Icon icon="game-controller" size="1.33em" /> Game Developer
 						</Pill>
 						<Pill>
-							<Icon icon="microphone-stage" size="1.33em" /> Speaker
+							<Icon icon="code" size="1.33em" /> Unity & C#
 						</Pill>
 						<Pill>
-							<Icon icon="pencil-line" size="1.33em" /> Writer
+							<Icon icon="sparkle" size="1.33em" /> Shaders
 						</Pill>
 					</div>
 				</Hero>
 
 				<img
-					alt="Jeanine White smiling in a red plaid shirt and tortoise shell glasses"
+					alt={`Photo of ${SITE.name}`}
 					width="480"
 					height="620"
-					src="/assets/portrait.jpg"
+					src={SITE.portrait}
 				/>
 			</header>
 
@@ -59,7 +63,7 @@ const projects = (await getCollection('projects'))
 			<section class="section with-background with-cta">
 				<header class="section-header stack gap-2 lg:gap-4">
 					<h3>Selected Work</h3>
-					<p>Take a look below at some of my featured work for clients from the past few years.</p>
+					<p>Some of my latest projects, from released games to Unity tools.</p>
 				</header>
 
 				<div class="gallery">
@@ -82,21 +86,15 @@ const projects = (await getCollection('projects'))
 
 			<section class="section with-background bg-variant">
 				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Mentions</h3>
-					<p>
-						I have been fortunate enough to receive praise for my work in several publications. Take
-						a look below to learn more.
-					</p>
+					<h3>Latest Posts</h3>
+					<p>Devlogs, announcements and news about what I'm working on.</p>
 				</header>
 
-				<div class="gallery">
-					<Grid variant="small">
-						{['Medium', 'BuzzFeed', 'The Next Web', 'awwwards.', 'TechCrunch'].map((brand) => (
-							<li class="mention-card">
-								<p>{brand}</p>
-							</li>
-						))}
-					</Grid>
+				<div class="gallery posts">
+					<PostList posts={latestPosts} />
+					<a class="all-posts" href="/archive/">
+						All posts <Icon icon="arrow-right" size="1.2em" />
+					</a>
 				</div>
 			</section>
 		</main>
@@ -228,24 +226,21 @@ const projects = (await getCollection('projects'))
 	}
 
 	/* ====================================================== */
-
-	.mention-card {
+	.posts {
 		display: flex;
-		height: 7rem;
-		justify-content: center;
-		align-items: center;
-		text-align: center;
-		border: 1px solid var(--gray-800);
-		border-radius: 1.5rem;
-		color: var(--gray-300);
-		background: var(--gradient-subtle);
-		box-shadow: var(--shadow-sm);
+		flex-direction: column;
+		gap: 1.5rem;
+		max-width: 50rem;
+		width: 100%;
+		justify-self: center;
 	}
 
-	@media (min-width: 50em) {
-		.mention-card {
-			border-radius: 1.5rem;
-			height: 9.5rem;
-		}
+	.all-posts {
+		align-self: flex-end;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-brand);
+		text-decoration: none;
 	}
 </style>

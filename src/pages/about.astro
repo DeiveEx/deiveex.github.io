@@ -1,58 +1,52 @@
 ---
 import ContactCTA from '../components/ContactCTA.astro';
 import Hero from '../components/Hero.astro';
+import { pageTitle, SITE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About | Jeanine White" description="About Jeanine White Lorem Ipsum">
+<BaseLayout title={pageTitle('About')} description={`About ${SITE.name}, ${SITE.description}`}>
 	<div class="stack gap-20">
 		<main class="wrapper about">
-			<Hero
-				title="About"
-				tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-			>
-				<img
-					width="1553"
-					height="873"
-					src="/assets/at-work.jpg"
-					alt="Jeanine White at work with a colleague"
-				/>
+			<Hero title="About" tagline="Thanks for stopping by! Here's a bit about me and my background.">
+				<img class="portrait" width="954" height="960" src={SITE.portrait} alt={`Photo of ${SITE.name}`} />
 			</Hero>
 
 			<section>
 				<h2 class="section-title">Background</h2>
 				<div class="content">
 					<p>
-						Lorem ipsum dolor sit amet, <a href="https://astro.build/">Astro</a> makes people happy.
-						Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Proin nibh nisl
-						condimentum id venenatis a condimentum vitae. Dapibus ultrices in iaculis nunc. Arcu
-						odio ut sem nulla pharetra diam sit amet. Diam quis enim lobortis scelerisque fermentum
-						dui faucibus in ornare.
+						I'm a programmer with a strong focus on Game Development. My main tool of trade is
+						Unity/C#, but I also have experience working with other engines and languages, like
+						Unreal/C++ and Javascript.
 					</p>
 					<p>
-						Arcu dui vivamus arcu felis bibendum ut tristique et egestas. Eget gravida cum sociis
-						natoque penatibus. Cras fermentum odio eu feugiat pretium nibh. Proin nibh nisl
-						condimentum id venenatis. Porta nibh venenatis cras sed felis eget velit. Id diam vel
-						quam elementum pulvinar etiam non.
+						I’ve been doing professional work in Game Development for around 5 years, but I’ve
+						previously worked with VR and Mobile App development as well.
 					</p>
 					<p>
-						Ultrices tincidunt arcu non sodales neque sodales ut. Sed enim ut sem viverra aliquet
-						eget sit amet. Lacus luctus accumsan tortor posuere ac ut consequat semper viverra.
-						Viverra accumsan in nisl nisi scelerisque eu ultrices. In massa tempor nec feugiat nisl
-						pretium fusce.
+						I also like to participate in Game Jams from time to time and try my hand at Shader and
+						VFX development, which gives me a pretty solid understanding of other areas like 3D
+						modeling/animation and Tech Art.
 					</p>
-				</div>
-			</section>
-			<section>
-				<h2 class="section-title">Education</h2>
-				<div class="content">
-					<p>Corporis voluptates tenetur laudantium.</p>
 				</div>
 			</section>
 			<section>
 				<h2 class="section-title">Skills</h2>
 				<div class="content">
-					<p>officia unde omnis</p>
+					<ul>
+						<li>Unity & C#</li>
+						<li>Unreal & C++</li>
+						<li>
+							Desktop, Web, Mobile (Android & iOS) & Console (PS5, Xbox Series X/S, Nintendo Switch)
+							development
+						</li>
+						<li>OOP (Object Oriented Programming)</li>
+						<li>Agile/Scrum, Jira</li>
+						<li>Source Control with Git</li>
+						<li>Shaders (HLSL/GLSL & Graph-based tools), including Compute Shaders</li>
+						<li>Code Architecture and Code Reviews</li>
+					</ul>
 				</div>
 			</section>
 		</main>
@@ -68,9 +62,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		gap: 3.5rem;
 	}
 
-	img {
+	.portrait {
 		margin-top: 1.5rem;
-		border-radius: 1.5rem;
+		margin-inline: auto;
+		width: 16rem;
+		height: 16rem;
+		object-fit: cover;
+		border-radius: 50%;
 		box-shadow: var(--shadow-md);
 	}
 
@@ -91,15 +89,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		grid-column: 2 / 4;
 	}
 
-	.content :global(a) {
-		text-decoration: 1px solid underline transparent;
-		text-underline-offset: 0.25em;
-		transition: text-decoration-color var(--theme-transition);
+	.content p + p {
+		margin-top: 1rem;
 	}
 
-	.content :global(a:hover),
-	.content :global(a:focus) {
-		text-decoration-color: currentColor;
+	.content ul {
+		padding-inline-start: 1.25rem;
+	}
+
+	.content li + li {
+		margin-top: 0.5rem;
 	}
 
 	@media (min-width: 50em) {
