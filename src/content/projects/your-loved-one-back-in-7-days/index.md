@@ -9,6 +9,7 @@ tags:
 links:
   - label: "Itch.io"
     url: https://ueighti.itch.io/trago-seu-amor-de-volta-em-7-dias
+type: jam
 ---
 
 Achieve love by making a "simpatia": a brazilian ritual aimed at bringing love, health or financial success

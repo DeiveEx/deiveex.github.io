@@ -4,11 +4,14 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 
 import CallToAction from '../../components/CallToAction.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
+import Gallery from '../../components/Gallery.astro';
 import Hero from '../../components/Hero.astro';
 import Icon from '../../components/Icon.astro';
 import Pill from '../../components/Pill.astro';
+import ProjectFacts from '../../components/ProjectFacts.astro';
 import { pageTitle } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { youtubeEmbedUrl, youtubeId } from '../../lib/youtube';
 
 interface Props {
 	entry: CollectionEntry<'projects'>;
@@ -24,6 +27,12 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const { title, trailer, facts } = entry.data;
+
+const trailerId = trailer ? youtubeId(trailer) : undefined;
+if (trailer && !trailerId) {
+	throw new Error(`${entry.id}: "trailer" must be a YouTube link, got ${trailer}`);
+}
 ---
 
 <BaseLayout title={pageTitle(entry.data.title)} description={entry.data.description}>
@@ -49,17 +58,35 @@ const { Content } = await render(entry);
 			</header>
 			<main class="wrapper">
 				<div class="stack gap-10 project">
-					<Image
-						class="cover"
-						src={entry.data.img}
-						alt={entry.data.img_alt || ''}
-						widths={[640, 960, 1280]}
-						sizes="(min-width: 50em) 65ch, 100vw"
-						loading="eager"
-					/>
-					<div class="prose" data-pagefind-body>
-						<Content />
+					{
+						trailerId ? (
+							<iframe
+								class="media trailer"
+								src={youtubeEmbedUrl(trailerId)}
+								title={`${title} trailer`}
+								loading="lazy"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+								referrerpolicy="strict-origin-when-cross-origin"
+								allowfullscreen
+							/>
+						) : (
+							<Image
+								class="media"
+								src={entry.data.img}
+								alt={entry.data.img_alt || ''}
+								widths={[640, 960, 1280, 1920]}
+								sizes="(min-width: 50em) 60rem, 100vw"
+								loading="eager"
+							/>
+						)
+					}
+					<div class:list={['details', { 'has-facts': facts }]}>
+						<div class="prose" data-pagefind-body>
+							<Content />
+						</div>
+						{facts && <ProjectFacts facts={facts} />}
 					</div>
+					<Gallery project={entry.id} />
 					{
 						entry.data.links.length > 0 && (
 							<div class="link-buttons">
@@ -100,22 +127,38 @@ const { Content } = await render(entry);
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 0.5rem;
 	}
 
 	.project {
-		max-width: 65ch;
+		max-width: 60rem;
 		margin-inline: auto;
 	}
 
-	.cover {
+	.media {
+		display: block;
 		width: 100%;
 		border-radius: 1.5rem;
 		box-shadow: var(--shadow-sm);
 		border: 1px solid var(--gray-800);
 	}
 
+	.trailer {
+		height: auto;
+		aspect-ratio: 16 / 9;
+		background: #000;
+	}
+
+	.details {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 2rem;
+	}
+
 	.prose {
+		max-width: none;
+		margin: 0;
 		font-size: var(--text-lg);
 	}
 
@@ -123,6 +166,18 @@ const { Content } = await render(entry);
 		.back-link {
 			display: block;
 			align-self: flex-start;
+		}
+
+		/* The hero is left-aligned on wide screens and centered on phones. */
+		.tags {
+			justify-content: flex-start;
+		}
+
+		/* Text and facts side by side; the facts box sits on the right. */
+		.details.has-facts {
+			display: grid;
+			grid-template-columns: 1fr 18rem;
+			align-items: start;
 		}
 	}
 </style>

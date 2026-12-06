@@ -11,6 +11,7 @@ tags:
 links:
   - label: "Website"
     url: https://elementalraiders.gfal.com/
+type: commercial
 ---
 
 **A free-to-play turn-based hero battler that** combines features from collectible card games and multiplayer RPGs.

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { PROJECT_TYPES } from './consts';
 
 const link = z.object({ label: z.string(), url: z.string() });
 
@@ -28,6 +29,20 @@ export const collections = {
 				tags: z.array(z.string()).default([]),
 				/** Buttons on the project page, such as the Steam or itch.io page. */
 				links: z.array(link).default([]),
+				type: z.enum(Object.keys(PROJECT_TYPES) as [keyof typeof PROJECT_TYPES]),
+				/** YouTube link (public or unlisted). Shown instead of the cover on the project page. */
+				trailer: z.string().url().optional(),
+				/** Optional facts box on the project page. Every field is optional. */
+				facts: z
+					.object({
+						role: z.string().optional(),
+						engine: z.array(z.string()).optional(),
+						platforms: z.array(z.string()).optional(),
+						year: z.number().int().optional(),
+						status: z.enum(['Released', 'In development', 'Prototype']).optional(),
+						team: z.string().optional(),
+					})
+					.optional(),
 			}),
 	}),
 	posts: defineCollection({

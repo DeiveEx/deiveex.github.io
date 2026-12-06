@@ -35,5 +35,13 @@ export const SOCIAL_LINKS: { label: string; href: string; icon: keyof typeof ico
 	{ label: 'E-mail', href: `mailto:${SITE.email}`, icon: 'envelope' },
 ];
 
+/** Project types, used by the portfolio filter and card badges. The order here is the order of the filter buttons. */
+export const PROJECT_TYPES = {
+	commercial: 'Commercial',
+	personal: 'Personal',
+	tools: 'Tools',
+	jam: 'Game Jam',
+} as const;
+
 /** Builds a page title such as "About | Felipe Cavaco". */
 export const pageTitle = (title?: string) => (title ? `${title} | ${SITE.name}` : SITE.name);

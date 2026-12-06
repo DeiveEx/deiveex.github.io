@@ -9,6 +9,7 @@ tags:
 links:
   - label: "Itch.io"
     url: https://ueighti.itch.io/blobberhood
+type: jam
 ---
 
 To survive, Blobbers needs your assistance! Explore and collect enough supplies to last until the next night.
