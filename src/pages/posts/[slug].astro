@@ -1,0 +1,71 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+
+import PostBanner from '../../components/PostBanner.astro';
+import { pageTitle } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPosts } from '../../lib/posts';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+}
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => ({
+		params: { slug: post.id },
+		props: { post },
+	}));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={pageTitle(post.data.title)} description={post.data.excerpt}>
+	<article class="stack gap-10" data-pagefind-body>
+		<PostBanner post={post} />
+		<main class="wrapper">
+			<div class="prose">
+				<Content />
+			</div>
+			{
+				post.data.categories.length > 0 && (
+					<footer class="categories" data-pagefind-ignore>
+						<span>Categories:</span>
+						{post.data.categories.map((category) => (
+							<a href={`/categories/#${category}`}>{category}</a>
+						))}
+					</footer>
+				)
+			}
+		</main>
+	</article>
+</BaseLayout>
+
+<style>
+	article {
+		padding-bottom: 5rem;
+	}
+
+	/* Same width as the .prose column above it. */
+	.categories {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		max-width: 65ch;
+		margin: 3rem auto 0;
+		padding-top: 2rem;
+		border-top: 1px solid var(--gray-800);
+		font-size: var(--text-md);
+	}
+
+	.categories > * {
+		font-size: var(--text-sm);
+		color: var(--gray-400);
+	}
+
+	.categories a {
+		color: var(--link-color);
+	}
+</style>

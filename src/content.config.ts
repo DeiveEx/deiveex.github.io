@@ -22,4 +22,29 @@ export const collections = {
 			links: z.array(link).default([]),
 		}),
 	}),
+	posts: defineCollection({
+		loader: glob({
+			base: './src/content/posts',
+			pattern: '**/*.md',
+			// Use only the file name, so `2025/2025-06-20-foo.md` is served at `/posts/2025-06-20-foo/`.
+			generateId: ({ entry }) => entry.split('/').pop()!.replace(/\.md$/, ''),
+		}),
+		schema: z.object({
+			title: z.string(),
+			date: z.coerce.date(),
+			categories: z.array(z.string()).default([]),
+			excerpt: z.string().optional(),
+			/** Banner at the top of the post: an image with a dark overlay, or a flat color. */
+			banner: z
+				.object({
+					image: z.string().optional(),
+					color: z.string().optional(),
+					/** Strength of the dark overlay on the image, from 0 to 1. */
+					filter: z.number().min(0).max(1).default(0.5),
+				})
+				.optional(),
+			/** Buttons shown in the banner. */
+			actions: z.array(link).default([]),
+		}),
+	}),
 };

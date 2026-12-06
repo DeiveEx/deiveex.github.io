@@ -1,14 +1,13 @@
 ---
 title: "TagTree: An hierarchical Tag System for Unity"
 date: 2025-05-15 13:00:00-0000
-categories: announcement my-tools development tools
-header:
-    overlay_color: "#333"
-    actions:
-      - label: "Unity Asset Store"
-        url: "https://assetstore.unity.com/packages/tools/utilities/tagtree-319017"
-show_overlay_excerpt: true
-excerpt: Tired of all the limitations of Unity Tags? Try my tool/extension for better Unity tags!
+categories: [announcement, my-tools, development, tools]
+excerpt: "Tired of all the limitations of Unity Tags? Try my tool/extension for better Unity tags!"
+banner:
+  color: "#333"
+actions:
+  - label: "Unity Asset Store"
+    url: https://assetstore.unity.com/packages/tools/utilities/tagtree-319017
 ---
 
 Hello again!
@@ -39,5 +38,8 @@ The tool is already pretty complete and easy to use, but there's a couple of thi
 - Native inspector integration: right now if you wanna add tags to a GameObject you need to either do it through code or use the included helper MonoBehavior (*TagTreeComponent*). I've seen some assets on the Asset Store add special fields right at the top of the inspector, below the GameObject's name. Using this space to define tags would be useful instead of relying on a component.
 - Generate C# scripts for Tags: right now you can create a field of type *TagReference* and a custom dropdown will appear in the inspector for you to choose your tag. But if for some reason you don't want to use the inspector to choose Tags, your only other choice is to use their string name. It would be nice to generate a C# script with constants for each tag.
 
+<div class="notice">
+
 If that picked your interested, [click here to check it out!](https://assetstore.unity.com/packages/tools/utilities/tagtree-319017)
-{: .notice--info}
+
+</div>

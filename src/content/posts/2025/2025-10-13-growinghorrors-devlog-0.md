@@ -1,12 +1,11 @@
 ---
-title:  "Growing Horrors - Devlog 0"
-date:   2025-10-13 23:00:00-0000
-categories: announcement my-games development games devlog growing-horrors
-header:
-    overlay_image: /assets/images/GrowingHorrors/Logo_V1_color_Negative.png
-    overlay_filter: 0.7
-show_overlay_excerpt: true
-excerpt: Starting a Devlog!
+title: "Growing Horrors - Devlog 0"
+date: 2025-10-13 23:00:00-0000
+categories: [announcement, my-games, development, games, devlog, growing-horrors]
+excerpt: "Starting a Devlog!"
+banner:
+  image: /assets/images/GrowingHorrors/Logo_V1_color_Negative.png
+  filter: 0.7
 ---
 
 Hi everyone!
