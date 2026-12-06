@@ -7,6 +7,8 @@ export const SITE = {
 	email: 'felipe.carmo.cavaco@gmail.com',
 	logo: '/assets/images/misc/avatar.png',
 	portrait: '/assets/images/misc/avatar_real.jpg',
+	/** The CV offered by the "Download my CV" button: a PDF in public/. The button only shows once the file exists. */
+	cv: '/cv/Felipe-Cavaco-CV.pdf',
 };
 
 /** Links in the top navigation bar. */

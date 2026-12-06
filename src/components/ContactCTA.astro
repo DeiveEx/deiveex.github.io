@@ -1,15 +1,37 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { SITE } from '../consts';
 import CallToAction from './CallToAction.astro';
 import Icon from './Icon.astro';
+
+interface Props {
+	/** Also offer the CV download (used on the home and about pages). */
+	cv?: boolean;
+}
+
+// The CV button only shows once the PDF exists in public/, so the site never links to a missing file.
+// Builds and the dev server run from the project root.
+const cvExists = existsSync(join(process.cwd(), 'public', SITE.cv));
+const showCv = Astro.props.cv && cvExists;
 ---
 
 <aside>
 	<h2>Interested in working together?</h2>
-	<CallToAction href={`mailto:${SITE.email}`}>
-		Send Me a Message
-		<Icon icon="paper-plane-tilt" size="1.2em" />
-	</CallToAction>
+	<div class="actions">
+		<CallToAction href={`mailto:${SITE.email}`}>
+			Send Me a Message
+			<Icon icon="paper-plane-tilt" size="1.2em" />
+		</CallToAction>
+		{
+			showCv && (
+				<CallToAction href={SITE.cv} variant="secondary" download>
+					Download my CV
+					<Icon icon="download-simple" size="1.2em" />
+				</CallToAction>
+			)
+		}
+	</div>
 </aside>
 
 <style>
@@ -29,6 +51,14 @@ import Icon from './Icon.astro';
 		font-size: var(--text-xl);
 		text-align: center;
 		max-width: 15ch;
+	}
+
+	/* With the CV button, the two buttons stack at equal width. */
+	.actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 1rem;
 	}
 
 	@media (min-width: 50em) {

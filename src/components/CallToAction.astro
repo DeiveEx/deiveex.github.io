@@ -1,12 +1,16 @@
 ---
 interface Props {
 	href: string;
+	/** `secondary` is an outlined button, for a second action next to a primary one. */
+	variant?: 'primary' | 'secondary';
+	/** Download the link instead of opening it; a string sets the saved file's name. */
+	download?: boolean | string;
 }
 
-const { href } = Astro.props;
+const { href, variant = 'primary', download } = Astro.props;
 ---
 
-<a href={href}>
+<a href={href} class:list={[variant]} download={download}>
 	<slot />
 </a>
 
@@ -26,6 +30,12 @@ const { href } = Astro.props;
 		background: var(--gradient-accent-orange);
 		box-shadow: var(--shadow-md);
 		white-space: nowrap;
+	}
+
+	.secondary {
+		color: var(--gray-0);
+		background: transparent;
+		box-shadow: inset 0 0 0 2px var(--accent-regular);
 	}
 
 	@media (min-width: 20em) {

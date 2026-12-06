@@ -139,6 +139,14 @@ These are all in [`src/consts.ts`](src/consts.ts):
 
 Each link is set only once there.
 
+## Your CV
+
+The "Download my CV" button in the contact block on the home and about pages downloads **`public/cv/Felipe-Cavaco-CV.pdf`**.
+
+- To update the CV, replace that file, keeping the same name, and push.
+- The button only appears while the file exists, so the site never links to a missing CV.
+- To use another file name, change `cv` in `SITE` in [`src/consts.ts`](src/consts.ts).
+
 ## Page text
 
 | What | File |
