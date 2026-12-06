@@ -2,6 +2,7 @@
 // Learn about using Astro layouts:
 // https://docs.astro.build/en/basics/layouts/
 
+import BackToTop from '../components/BackToTop.astro';
 import Footer from '../components/Footer.astro';
 import Lightbox from '../components/Lightbox.astro';
 // Component Imports
@@ -26,6 +27,7 @@ const { title, description } = Astro.props;
 			<slot />
 			<Footer />
 		</div>
+		<BackToTop />
 		<Lightbox />
 
 		<script>
