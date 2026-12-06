@@ -1,7 +1,7 @@
 ---
 title: "Your Loved One Back in 7 Days"
 description: "Achieve love by making a \"simpatia\": a Brazilian ritual aimed at bringing love, health or financial success."
-img: /assets/images/Portfolio/TragoSeuAmor.png
+img: ./cover.png
 img_alt: "Your Loved One Back in 7 Days"
 order: 6
 tags:

@@ -1,7 +1,7 @@
 ---
 title: "Urban Wave Fighter"
 description: "Fight your opponent and push them out of the stage by smashing the ground and creating waves!"
-img: /assets/images/Portfolio/UrbanWaveFighter.png
+img: ./cover.png
 img_alt: "Urban Wave Fighter"
 order: 10
 tags:

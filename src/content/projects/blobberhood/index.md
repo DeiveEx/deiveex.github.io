@@ -1,7 +1,7 @@
 ---
 title: "BlobberHood"
 description: "To survive, Blobbers need your assistance! Explore and collect enough supplies to last until the next night."
-img: /assets/images/Portfolio/BlobberHood.png
+img: ./cover.png
 img_alt: "BlobberHood"
 order: 8
 tags:
