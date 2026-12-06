@@ -11,6 +11,10 @@ const { variant } = Astro.props;
 </ul>
 
 <style>
+	.grid > :global([hidden]) {
+		display: none;
+	}
+
 	.grid {
 		display: grid;
 		grid-auto-rows: 1fr;
@@ -49,6 +53,16 @@ const { variant } = Astro.props;
 		.grid.offset > :global(:last-child:nth-child(odd)) {
 			grid-column: 2 / 3;
 			transform: none;
+		}
+
+		/* While the portfolio is filtered, drop the staggered layout: it counts hidden items. */
+		.grid.offset.filtered {
+			padding-bottom: 0;
+		}
+
+		.grid.offset.filtered > :global(*) {
+			transform: none;
+			grid-column: auto;
 		}
 
 		.grid.small {

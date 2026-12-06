@@ -4,10 +4,15 @@ import ContactCTA from '../components/ContactCTA.astro';
 import Grid from '../components/Grid.astro';
 import Hero from '../components/Hero.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
-import { pageTitle, SITE } from '../consts';
+import { PROJECT_TYPES, pageTitle, SITE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// One filter button per type that has at least one project, in the order of PROJECT_TYPES.
+const filters = Object.entries(PROJECT_TYPES)
+	.map(([type, label]) => ({ type, label, count: projects.filter((p) => p.data.type === type).length }))
+	.filter(({ count }) => count > 0);
 ---
 
 <BaseLayout title={pageTitle('Portfolio')} description={`Projects by ${SITE.name}`}>
@@ -18,10 +23,20 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 				tagline="These are some of the projects I'm allowed to show publicly. Having worked mostly for clients, most of my professional work is either under NDA, was cancelled or is still unreleased. You're welcome to schedule a call with me so I can give more details about my role in these projects, though!"
 				align="start"
 			/>
+			<div class="filters" role="group" aria-label="Filter projects by type" hidden>
+				<button type="button" data-filter="" aria-pressed="true">All <span>{projects.length}</span></button>
+				{
+					filters.map(({ type, label, count }) => (
+						<button type="button" data-filter={type} aria-pressed="false">
+							{label} <span>{count}</span>
+						</button>
+					))
+				}
+			</div>
 			<Grid variant="offset">
 				{
 					projects.map((project) => (
-						<li>
+						<li data-type={project.data.type}>
 							<PortfolioPreview project={project} />
 						</li>
 					))
@@ -31,3 +46,77 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 		<ContactCTA />
 	</div>
 </BaseLayout>
+
+<script>
+	// Filter the grid by project type. The selected type is kept in the URL hash
+	// (e.g. /portfolio/#jam), so a filtered view can be shared. Without JavaScript the
+	// buttons stay hidden and every project shows.
+	const group = document.querySelector<HTMLElement>('.filters')!;
+	const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+	const grid = document.querySelector<HTMLElement>('.grid')!;
+	const items = [...grid.querySelectorAll<HTMLElement>(':scope > li[data-type]')];
+	const types = buttons.map((b) => b.dataset.filter);
+
+	function apply(type: string) {
+		if (!types.includes(type)) type = '';
+		for (const item of items) item.hidden = Boolean(type) && item.dataset.type !== type;
+		for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === type));
+		grid.classList.toggle('filtered', Boolean(type));
+	}
+
+	group.hidden = false;
+	group.addEventListener('click', (event) => {
+		const button = (event.target as HTMLElement).closest('button');
+		if (!button) return;
+		const type = button.dataset.filter!;
+		history.replaceState(null, '', type ? `#${type}` : location.pathname);
+		apply(type);
+	});
+	window.addEventListener('hashchange', () => apply(location.hash.slice(1)));
+	apply(location.hash.slice(1));
+</script>
+
+<style>
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.filters[hidden] {
+		display: none;
+	}
+
+	.filters button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 1.1rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 999rem;
+		background: var(--gradient-subtle);
+		color: var(--gray-200);
+		font: inherit;
+		font-family: var(--font-brand);
+		cursor: pointer;
+		transition:
+			border-color var(--theme-transition),
+			background-color var(--theme-transition);
+	}
+
+	.filters button:hover,
+	.filters button:focus-visible {
+		border-color: var(--accent-regular);
+	}
+
+	.filters button[aria-pressed='true'] {
+		border-color: var(--accent-regular);
+		background: var(--accent-regular);
+		color: #fff;
+	}
+
+	.filters span {
+		font-size: var(--text-sm);
+		opacity: 0.7;
+	}
+</style>
