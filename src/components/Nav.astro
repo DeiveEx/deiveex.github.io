@@ -74,6 +74,10 @@ const isCurrentPage = (href: string) => {
 			</div>
 
 			<div class="theme-toggle">
+				<a href="/search/" class="search-link">
+					<span class="sr-only">Search</span>
+					<Icon icon="magnifying-glass" />
+				</a>
 				<ThemeToggle />
 			</div>
 		</div>
@@ -240,6 +244,19 @@ const isCurrentPage = (href: string) => {
 		width: 1.6em;
 		height: 1.6em;
 		border-radius: 0.4em;
+	}
+
+	.search-link {
+		display: flex;
+		padding: var(--icon-padding);
+		font-size: var(--icon-size);
+		color: var(--accent-dark);
+		transition: color var(--theme-transition);
+	}
+
+	.search-link:hover,
+	.search-link:focus {
+		color: var(--accent-text-over);
 	}
 
 	.theme-toggle {

@@ -9,11 +9,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "pagefind": "^1.6.0"
   }
 }
