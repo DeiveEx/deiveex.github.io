@@ -4,7 +4,7 @@ description: "Winner of the Rising Tide Challenge by Blue Ocean Games. Grow biza
 img: ./cover.png
 img_alt: "Salvador Video Bingo"
 trailer: https://youtube.com/shorts/_04lfNBoyiU?feature=share
-order: 5
+order: 3
 featured: false
 tags:
   - Bingo
