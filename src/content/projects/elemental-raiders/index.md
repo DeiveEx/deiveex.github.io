@@ -1,7 +1,7 @@
 ---
 title: "Elemental Raiders"
 description: "A free-to-play turn-based hero battler that combines features from collectible card games and multiplayer RPGs."
-img: /assets/images/Portfolio/ElementalRaiders.jpg
+img: ./cover.jpg
 img_alt: "Elemental Raiders"
 order: 2
 tags:
@@ -11,6 +11,7 @@ tags:
 links:
   - label: "Website"
     url: https://elementalraiders.gfal.com/
+type: commercial
 ---
 
 **A free-to-play turn-based hero battler that** combines features from collectible card games and multiplayer RPGs.

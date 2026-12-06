@@ -16,6 +16,8 @@ export const iconPaths = {
 	strategy: `<circle cx="68" cy="188" r="28" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m40 72 40 40m0-40-40 40m136 56 40 40m0-40-40 40M136 80V40h40"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m136 40 16 16c40 40 8 88-24 96"/>`,
 	'paper-plane-tilt': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M210.3 35.9 23.9 88.4a8 8 0 0 0-1.2 15l85.6 40.5a7.8 7.8 0 0 1 3.8 3.8l40.5 85.6a8 8 0 0 0 15-1.2l52.5-186.4a7.9 7.9 0 0 0-9.8-9.8Zm-99.4 109.2 45.2-45.2"/>`,
 	'arrow-right': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M40 128h176m-72-72 72 72-72 72"/>`,
+	'arrow-up': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M128 216V40m-72 72 72-72 72 72"/>`,
+	'download-simple': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M128 144V32m-48 64 48 48 48-48M216 144v64a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-64"/>`,
 	'arrow-left': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M216 128H40m72-72-72 72 72 72"/>`,
 	code: `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m64 88-48 40 48 40m128-80 48 40-48 40M160 40 96 216"/>`,
 	'microphone-stage': `<circle cx="168" cy="88" r="64" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m213.3 133.3-90.6-90.6M100 156l-12 12m16.8-70.1L28.1 202.5a7.9 7.9 0 0 0 .8 10.4l14.2 14.2a7.9 7.9 0 0 0 10.4.8l104.6-76.7"/>`,
@@ -41,5 +43,6 @@ export const iconPaths = {
 	'magnifying-glass': `<circle cx="112" cy="112" r="80" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m168.6 168.6 55.4 55.4"/>`,
 	'game-controller': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M152 108h32m-16-16v32M72 108h32M88 92v32"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M172 56H84a52 52 0 0 0-51.2 43l-16.4 84a28 28 0 0 0 47.2 24.6L104 164h48l40.4 43.6a28 28 0 0 0 47.2-24.6l-16.4-84A52 52 0 0 0 172 56Z"/>`,
 	sparkle: `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m128 32 22 74 74 22-74 22-22 74-22-74-74-22 74-22Z"/>`,
+	x: `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M200 56 56 200M200 200 56 56"/>`,
 	article: `<rect width="192" height="160" x="32" y="48" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" rx="8"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M80 96h96m-96 32h96m-96 32h96"/>`,
 };

@@ -2,7 +2,9 @@
 // Learn about using Astro layouts:
 // https://docs.astro.build/en/basics/layouts/
 
+import BackToTop from '../components/BackToTop.astro';
 import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
 // Component Imports
 import MainHead from '../components/MainHead.astro';
 import Nav from '../components/Nav.astro';
@@ -25,6 +27,8 @@ const { title, description } = Astro.props;
 			<slot />
 			<Footer />
 		</div>
+		<BackToTop />
+		<Lightbox />
 
 		<script>
 			// Add “loaded” class once the document has completely loaded.
@@ -87,8 +91,10 @@ const { title, description } = Astro.props;
 				}
 			}
 
+			/* At least one screen tall, so on short pages the footer (margin-top: auto) sits at the bottom. */
 			.backgrounds {
-				min-height: 100%;
+				min-height: 100vh;
+				min-height: 100dvh;
 				isolation: isolate;
 				background:
 					/*noise*/

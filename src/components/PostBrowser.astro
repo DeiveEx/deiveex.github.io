@@ -1,0 +1,199 @@
+---
+import type { Post } from '../lib/posts';
+import PostCard from './PostCard.astro';
+
+interface Props {
+	/** All posts, newest first. */
+	posts: Post[];
+	/** Filter buttons: `key` is matched against each post's keys and used as the URL hash. */
+	filters: { key: string; label: string; count: number }[];
+	/** The filter keys of one post, such as its year or its categories. */
+	keysOf: (post: Post) => string[];
+	/** Show a heading before each year's posts. */
+	yearHeadings?: boolean;
+	/** Accessible name of the filter button group. */
+	label: string;
+}
+
+const { posts, filters, keysOf, yearHeadings = false, label } = Astro.props;
+
+/** How many posts show at first, and how many more each time the list grows. */
+const PAGE_SIZE = 20;
+
+const years = posts.map((post) => post.data.date.getUTCFullYear());
+---
+
+<!--
+	A filterable list of posts. Picking a filter hides the posts that don't match, and the
+	choice is kept in the URL hash (e.g. /archive/#2025), so it can be shared. Only the first
+	posts show; more appear as the visitor scrolls near the end (or presses "Load more").
+	Without JavaScript the buttons stay hidden and every post shows.
+-->
+<div class="post-browser stack gap-8" data-page-size={PAGE_SIZE}>
+	<div class="filters" role="group" aria-label={label} hidden>
+		<button type="button" data-filter="" aria-pressed="true">All <span>{posts.length}</span></button>
+		{
+			filters.map(({ key, label, count }) => (
+				<button type="button" data-filter={key} aria-pressed="false">
+					{label} <span>{count}</span>
+				</button>
+			))
+		}
+	</div>
+
+	<ul class="posts">
+		{
+			posts.map((post, i) => (
+				<>
+					{yearHeadings && years[i] !== years[i - 1] && (
+						<li class="year" data-year={years[i]}>
+							<h2>{years[i]}</h2>
+						</li>
+					)}
+					<li class="post" data-keys={keysOf(post).join(' ')} data-year={years[i]}>
+						<PostCard post={post} />
+					</li>
+				</>
+			))
+		}
+	</ul>
+
+	<p class="empty" hidden>No posts here yet.</p>
+	<button type="button" class="more" hidden>Load more</button>
+</div>
+
+<script>
+	for (const browser of document.querySelectorAll<HTMLElement>('.post-browser')) {
+		const pageSize = Number(browser.dataset.pageSize);
+		const group = browser.querySelector<HTMLElement>('.filters')!;
+		const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+		const posts = [...browser.querySelectorAll<HTMLElement>('li.post')];
+		const years = [...browser.querySelectorAll<HTMLElement>('li.year')];
+		const more = browser.querySelector<HTMLButtonElement>('.more')!;
+		const empty = browser.querySelector<HTMLElement>('.empty')!;
+		const keys = buttons.map((b) => b.dataset.filter);
+
+		let filter = '';
+		let limit = pageSize;
+
+		function render() {
+			const matching = posts.filter((li) => !filter || li.dataset.keys!.split(' ').includes(filter));
+			const shown = new Set(matching.slice(0, limit));
+			for (const li of posts) li.hidden = !shown.has(li);
+			// A year heading shows only when one of its posts is shown.
+			const shownYears = new Set([...shown].map((li) => li.dataset.year));
+			for (const li of years) li.hidden = !shownYears.has(li.dataset.year);
+			more.hidden = matching.length <= limit;
+			empty.hidden = matching.length > 0;
+			// Watch the button again: the browser then reports its new position, so loading
+			// continues while it is still near the screen (an observer only fires on changes).
+			observer.unobserve(more);
+			observer.observe(more);
+		}
+
+		function select(key: string) {
+			filter = keys.includes(key) ? key : '';
+			limit = pageSize;
+			for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+			render();
+		}
+
+		group.hidden = false;
+		group.addEventListener('click', (event) => {
+			const button = (event.target as HTMLElement).closest('button');
+			if (!button) return;
+			const key = button.dataset.filter!;
+			history.replaceState(null, '', key ? `#${key}` : location.pathname);
+			select(key);
+		});
+		window.addEventListener('hashchange', () => select(decodeURIComponent(location.hash.slice(1))));
+
+		// Load the next batch when the "Load more" button comes near the screen.
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((entry) => entry.isIntersecting) && !more.hidden) loadMore();
+			},
+			{ rootMargin: '400px' },
+		);
+		const loadMore = () => {
+			limit += pageSize;
+			render();
+		};
+		more.addEventListener('click', loadMore);
+
+		select(decodeURIComponent(location.hash.slice(1)));
+	}
+</script>
+
+<style>
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.filters[hidden],
+	[hidden] {
+		display: none !important;
+	}
+
+	.filters button,
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.5rem 1.1rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 999rem;
+		background: var(--gradient-subtle);
+		color: var(--gray-200);
+		font: inherit;
+		font-family: var(--font-brand);
+		cursor: pointer;
+		transition:
+			border-color var(--theme-transition),
+			background-color var(--theme-transition);
+	}
+
+	.filters button:hover,
+	.filters button:focus-visible,
+	.more:hover,
+	.more:focus-visible {
+		border-color: var(--accent-regular);
+	}
+
+	.filters button[aria-pressed='true'] {
+		border-color: var(--accent-regular);
+		background: var(--accent-regular);
+		color: #fff;
+	}
+
+	.filters span {
+		font-size: var(--text-sm);
+		opacity: 0.7;
+	}
+
+	.posts {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		list-style: none;
+		padding: 0;
+	}
+
+	.year:not(:first-child) {
+		margin-top: 1.5rem;
+	}
+
+	.year h2 {
+		font-size: var(--text-xl);
+	}
+
+	.more {
+		align-self: center;
+	}
+
+	.empty {
+		color: var(--gray-400);
+	}
+</style>

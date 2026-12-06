@@ -3,12 +3,14 @@ interface Props {
 	title: string;
 	tagline?: string;
 	align?: 'start' | 'center';
+	/** Let the tagline use the full page width instead of a short reading width. */
+	wide?: boolean;
 }
 
-const { align = 'center', tagline, title } = Astro.props;
+const { align = 'center', tagline, title, wide = false } = Astro.props;
 ---
 
-<div class:list={['hero stack gap-4', align]}>
+<div class:list={['hero stack gap-4', align, { wide }]}>
 	<div class="stack gap-2">
 		<h1 class="title">{title}</h1>
 		{tagline && <p class="tagline">{tagline}</p>}
@@ -26,6 +28,10 @@ const { align = 'center', tagline, title } = Astro.props;
 	.tagline {
 		max-width: 37ch;
 		margin-inline: auto;
+	}
+
+	.wide .tagline {
+		max-width: none;
 	}
 
 	.title {

@@ -1,13 +1,17 @@
 ---
+import { Image } from 'astro:assets';
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 
 import CallToAction from '../../components/CallToAction.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
+import Gallery from '../../components/Gallery.astro';
 import Hero from '../../components/Hero.astro';
 import Icon from '../../components/Icon.astro';
 import Pill from '../../components/Pill.astro';
+import ProjectFacts from '../../components/ProjectFacts.astro';
 import { pageTitle } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { youtubeEmbedUrl, youtubeId } from '../../lib/youtube';
 
 interface Props {
 	entry: CollectionEntry<'projects'>;
@@ -23,6 +27,12 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+const { title, trailer, facts } = entry.data;
+
+const trailerId = trailer ? youtubeId(trailer) : undefined;
+if (trailer && !trailerId) {
+	throw new Error(`${entry.id}: "trailer" must be a YouTube link, got ${trailer}`);
+}
 ---
 
 <BaseLayout title={pageTitle(entry.data.title)} description={entry.data.description}>
@@ -48,22 +58,49 @@ const { Content } = await render(entry);
 			</header>
 			<main class="wrapper">
 				<div class="stack gap-10 project">
-					<img class="cover" src={entry.data.img} alt={entry.data.img_alt || ''} />
-					<div class="prose" data-pagefind-body>
-						<Content />
-					</div>
 					{
-						entry.data.links.length > 0 && (
-							<div class="link-buttons">
-								{entry.data.links.map(({ label, url }) => (
-									<CallToAction href={url}>
-										{label}
-										<Icon icon="arrow-right" size="1.2em" />
-									</CallToAction>
-								))}
-							</div>
+						trailerId ? (
+							<iframe
+								class="media trailer"
+								src={youtubeEmbedUrl(trailerId)}
+								title={`${title} trailer`}
+								loading="lazy"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+								referrerpolicy="strict-origin-when-cross-origin"
+								allowfullscreen
+							/>
+						) : (
+							<Image
+								class="media"
+								src={entry.data.img}
+								alt={entry.data.img_alt || ''}
+								widths={[640, 960, 1280, 1920]}
+								sizes="(min-width: 50em) 60rem, 100vw"
+								loading="eager"
+							/>
 						)
 					}
+					<div class:list={['details', { 'has-facts': facts }]}>
+						<div class="stack gap-10 body">
+							<div class="prose" data-pagefind-body>
+								<Content />
+							</div>
+							<Gallery project={entry.id} />
+							{
+								entry.data.links.length > 0 && (
+									<div class="link-buttons">
+										{entry.data.links.map(({ label, url }) => (
+											<CallToAction href={url}>
+												{label}
+												<Icon icon="arrow-right" size="1.2em" />
+											</CallToAction>
+										))}
+									</div>
+								)
+							}
+						</div>
+						{facts && <ProjectFacts facts={facts} />}
+					</div>
 				</div>
 			</main>
 		</div>
@@ -92,22 +129,43 @@ const { Content } = await render(entry);
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 0.5rem;
 	}
 
 	.project {
-		max-width: 65ch;
+		max-width: 60rem;
 		margin-inline: auto;
 	}
 
-	.cover {
+	.media {
+		display: block;
 		width: 100%;
 		border-radius: 1.5rem;
 		box-shadow: var(--shadow-sm);
 		border: 1px solid var(--gray-800);
 	}
 
+	.trailer {
+		height: auto;
+		aspect-ratio: 16 / 9;
+		background: #000;
+	}
+
+	/* On phones the facts box comes first, above the text. */
+	.details {
+		display: flex;
+		flex-direction: column-reverse;
+		gap: 2rem;
+	}
+
+	.body {
+		min-width: 0;
+	}
+
 	.prose {
+		max-width: none;
+		margin: 0;
 		font-size: var(--text-lg);
 	}
 
@@ -115,6 +173,25 @@ const { Content } = await render(entry);
 		.back-link {
 			display: block;
 			align-self: flex-start;
+		}
+
+		/* The hero is left-aligned on wide screens and centered on phones. */
+		.tags {
+			justify-content: flex-start;
+		}
+
+		/* The facts box is a right-hand sidebar beside the text, gallery and links, so a long
+		   facts box doesn't push the gallery down. It stays in view while scrolling. */
+		.details.has-facts {
+			display: grid;
+			grid-template-columns: 1fr 17rem;
+			align-items: start;
+			gap: 2.5rem;
+		}
+
+		.details.has-facts > :global(.facts) {
+			position: sticky;
+			top: 2rem;
 		}
 	}
 </style>

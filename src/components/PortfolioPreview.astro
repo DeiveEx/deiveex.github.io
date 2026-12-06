@@ -1,23 +1,70 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import { CARD_LABEL, PROJECT_TYPES } from '../consts';
 
 interface Props {
 	project: CollectionEntry<'projects'>;
 }
 
 const { data, id } = Astro.props.project;
+
+// Optional hover clip: a `hover.mp4` or `hover.webm` file in the project's folder.
+const clips = import.meta.glob<string>('/src/content/projects/*/hover.{mp4,webm}', {
+	eager: true,
+	query: '?url',
+	import: 'default',
+});
+const clip = Object.entries(clips).find(([path]) => path.startsWith(`/src/content/projects/${id}/`))?.[1];
 ---
 
-<a class="card" href={`/portfolio/${id}/`}>
-	<span class="title">{data.title}</span>
-	<img src={data.img} alt={data.img_alt || ''} loading="lazy" decoding="async" />
+<a class:list={['card', `label-${CARD_LABEL}`]} href={`/portfolio/${id}/`} data-type={data.type}>
+	<div class="media">
+		<Image
+			src={data.img}
+			alt={data.img_alt || ''}
+			widths={[480, 800, 1200]}
+			sizes="(min-width: 50em) 40rem, 100vw"
+		/>
+		{clip && <video class="clip" data-src={clip} muted loop playsinline preload="none" aria-hidden="true" />}
+		<span class="badge">{PROJECT_TYPES[data.type]}</span>
+		{CARD_LABEL === 'fade' && <span class="title">{data.title}</span>}
+	</div>
+	{CARD_LABEL === 'caption' && <span class="title">{data.title}</span>}
 </a>
 
+<script>
+	// Play a card's clip while it is hovered or focused. Skipped on touch screens and for
+	// visitors who prefer reduced motion. The clip only downloads on the first hover.
+	const canPlay = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+
+	for (const video of document.querySelectorAll<HTMLVideoElement>('.card video.clip')) {
+		const card = video.closest('.card')!;
+
+		const start = () => {
+			if (!canPlay.matches) return;
+			if (!video.src) video.src = video.dataset.src!;
+			video.play().then(() => card.classList.add('playing')).catch(() => {});
+		};
+		const stop = () => {
+			card.classList.remove('playing');
+			video.pause();
+			video.currentTime = 0;
+		};
+
+		card.addEventListener('pointerenter', start);
+		card.addEventListener('focus', start);
+		card.addEventListener('pointerleave', stop);
+		card.addEventListener('blur', stop);
+	}
+</script>
+
 <style>
+	/* Image on top, name in a caption bar below it, so the name never covers the image. */
 	.card {
-		display: grid;
-		grid-template: auto 1fr / auto 1fr;
-		height: 11rem;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
 		background: var(--gradient-subtle);
 		border: 1px solid var(--gray-800);
 		border-radius: 0.75rem;
@@ -27,38 +74,88 @@ const { data, id } = Astro.props.project;
 		font-family: var(--font-brand);
 		font-size: var(--text-lg);
 		font-weight: 500;
-		transition: box-shadow var(--theme-transition);
+		transition:
+			box-shadow var(--theme-transition),
+			border-color var(--theme-transition);
 	}
 
-	.card:hover {
+	.card:hover,
+	.card:focus-visible {
 		box-shadow: var(--shadow-md);
+		border-color: var(--accent-regular);
 	}
 
-	.title {
-		grid-area: 1 / 1 / 2 / 2;
-		z-index: 1;
-		margin: 0.5rem;
-		padding: 0.5rem 1rem;
-		background: var(--gray-999);
-		color: var(--gray-200);
-		border-radius: 0.375rem;
+	.media {
+		display: grid;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
 	}
 
-	img {
-		grid-area: 1 / 1 / 3 / 3;
+	.media :global(img),
+	.clip {
+		grid-area: 1 / 1;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
 	}
 
+	.clip {
+		z-index: 1;
+		opacity: 0;
+		transition: opacity var(--theme-transition);
+	}
+
+	.playing .clip {
+		opacity: 1;
+	}
+
+	.badge {
+		grid-area: 1 / 1;
+		justify-self: end;
+		align-self: start;
+		z-index: 2;
+		margin: 0.75rem;
+		padding: 0.25rem 0.75rem;
+		border-radius: 999rem;
+		background: var(--accent-regular);
+		color: #fff;
+		font-size: var(--text-sm);
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
+	.title {
+		flex: 1;
+		padding: 0.875rem 1.25rem;
+		border-top: 1px solid var(--gray-800);
+		color: var(--gray-0);
+		line-height: 1.3;
+	}
+
+	/* 'fade' label: the name sits on the bottom of the image over a dark fade. */
+	.label-fade .title {
+		grid-area: 1 / 1;
+		align-self: end;
+		z-index: 2;
+		flex: none;
+		padding: 3rem 1.25rem 0.875rem;
+		border-top: 0;
+		color: #fff;
+		background: linear-gradient(to top, rgba(5, 7, 12, 0.9), rgba(5, 7, 12, 0.6) 55%, transparent);
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+	}
+
 	@media (min-width: 50em) {
 		.card {
-			height: 22rem;
 			border-radius: 1.5rem;
 		}
 
 		.title {
-			border-radius: 0.9375rem;
+			padding: 1rem 1.5rem;
+		}
+
+		.label-fade .title {
+			padding: 4rem 1.5rem 1.1rem;
 		}
 	}
 </style>

@@ -1,0 +1,168 @@
+---
+import Icon from './Icon.astro';
+---
+
+<!--
+	Click-to-enlarge for images. Opens:
+	- any image in rendered Markdown (`.prose img`) that isn't already inside a link;
+	- any link marked `data-lightbox="<group>"` (its href is the full-size image). Links in the
+	  same group can be browsed with the arrow buttons or the arrow keys.
+-->
+<dialog id="lightbox" aria-label="Image viewer">
+	<figure>
+		<img alt="" />
+		<figcaption></figcaption>
+	</figure>
+	<button class="close" type="button" aria-label="Close"><Icon icon="x" size="1.5rem" /></button>
+	<button class="nav prev" type="button" aria-label="Previous image"><Icon icon="arrow-left" size="1.5rem" /></button>
+	<button class="nav next" type="button" aria-label="Next image"><Icon icon="arrow-right" size="1.5rem" /></button>
+</dialog>
+
+<script>
+	type Item = { src: string; alt: string };
+
+	const dialog = document.getElementById('lightbox') as HTMLDialogElement;
+	const img = dialog.querySelector('img')!;
+	const caption = dialog.querySelector('figcaption')!;
+	const prev = dialog.querySelector<HTMLButtonElement>('.prev')!;
+	const next = dialog.querySelector<HTMLButtonElement>('.next')!;
+
+	let items: Item[] = [];
+	let index = 0;
+
+	function show(i: number) {
+		index = (i + items.length) % items.length;
+		img.src = items[index].src;
+		img.alt = items[index].alt;
+		caption.textContent = items[index].alt;
+		caption.hidden = !items[index].alt;
+	}
+
+	function open(group: Item[], start: number) {
+		items = group;
+		prev.hidden = next.hidden = items.length < 2;
+		show(start);
+		dialog.showModal();
+	}
+
+	document.addEventListener('click', (event) => {
+		const target = event.target as HTMLElement;
+
+		const link = target.closest<HTMLAnchorElement>('a[data-lightbox]');
+		if (link) {
+			event.preventDefault();
+			const links = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox="${link.dataset.lightbox}"]`)];
+			const group = links.map((a) => ({ src: a.href, alt: a.querySelector('img')?.alt ?? '' }));
+			open(group, links.indexOf(link));
+			return;
+		}
+
+		if (target instanceof HTMLImageElement && target.closest('.prose') && !target.closest('a')) {
+			open([{ src: target.currentSrc || target.src, alt: target.alt }], 0);
+		}
+	});
+
+	prev.addEventListener('click', () => show(index - 1));
+	next.addEventListener('click', () => show(index + 1));
+	dialog.querySelector('.close')!.addEventListener('click', () => dialog.close());
+	// A click on the dark backdrop (the dialog itself, not its content) closes it.
+	dialog.addEventListener('click', (event) => {
+		if (event.target === dialog) dialog.close();
+	});
+	dialog.addEventListener('keydown', (event) => {
+		if (items.length < 2) return;
+		if (event.key === 'ArrowLeft') show(index - 1);
+		if (event.key === 'ArrowRight') show(index + 1);
+	});
+</script>
+
+<style>
+	dialog {
+		width: 100vw;
+		height: 100vh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		overflow: hidden;
+	}
+
+	dialog[open] {
+		display: grid;
+		place-items: center;
+	}
+
+	dialog::backdrop {
+		background: rgba(5, 7, 12, 0.88);
+	}
+
+	figure {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		pointer-events: none;
+	}
+
+	img {
+		max-width: 92vw;
+		max-height: 85vh;
+		object-fit: contain;
+		border-radius: 0.5rem;
+		box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.5);
+		pointer-events: auto;
+	}
+
+	figcaption {
+		color: #e3e6ee;
+		font-size: var(--text-sm);
+		text-align: center;
+	}
+
+	button {
+		position: fixed;
+		display: flex;
+		padding: 0.75rem;
+		border: 0;
+		border-radius: 999rem;
+		color: #fff;
+		background: rgba(255, 255, 255, 0.12);
+		cursor: pointer;
+		transition: background-color var(--theme-transition);
+	}
+
+	button:hover,
+	button:focus-visible {
+		background: var(--accent-regular);
+	}
+
+	button[hidden] {
+		display: none;
+	}
+
+	.close {
+		top: 1rem;
+		right: 1rem;
+	}
+
+	.nav {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.prev {
+		left: 1rem;
+	}
+
+	.next {
+		right: 1rem;
+	}
+
+	/* Images that open in the viewer show a zoom cursor. */
+	:global(.prose img:not(a img)),
+	:global(a[data-lightbox]) {
+		cursor: zoom-in;
+	}
+</style>

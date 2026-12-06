@@ -9,18 +9,14 @@ import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
 import Pill from '../components/Pill.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
-import PostList from '../components/PostList.astro';
 import Skills from '../components/Skills.astro';
 import { SITE } from '../consts';
 // Layout import — provides basic page elements: <head>, <nav>, <footer> etc.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPosts } from '../lib/posts';
 
 const projects = (await getCollection('projects'))
 	.filter((project) => project.data.featured)
 	.sort((a, b) => a.data.order - b.data.order);
-
-const latestPosts = (await getPosts()).slice(0, 3);
 
 // Full Astro Component Syntax:
 // https://docs.astro.build/basics/astro-components/
@@ -31,8 +27,8 @@ const latestPosts = (await getPosts()).slice(0, 3);
 		<div class="wrapper stack gap-8 lg:gap-20">
 			<header class="hero">
 				<Hero
-					title="Hello, my name is Felipe Cavaco"
-					tagline="I'm a Game Developer with experience developing for desktop, mobile and console, based in São Paulo, Brazil."
+					title="Heya, my name is Felipe Cavaco"
+					tagline="I'm a Senior Game Developer with experience on desktop, mobile and consoles, based in São Paulo, Brazil."
 					align="start"
 				>
 					<div class="roles">
@@ -67,7 +63,7 @@ const latestPosts = (await getPosts()).slice(0, 3);
 				</header>
 
 				<div class="gallery">
-					<Grid variant="offset">
+					<Grid>
 						{projects.map((project) => (
 							<li>
 								<PortfolioPreview project={project} />
@@ -81,20 +77,6 @@ const latestPosts = (await getPosts()).slice(0, 3);
 						View All
 						<Icon icon="arrow-right" size="1.2em" />
 					</CallToAction>
-				</div>
-			</section>
-
-			<section class="section with-background bg-variant">
-				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Latest Posts</h3>
-					<p>Devlogs, announcements and news about what I'm working on.</p>
-				</header>
-
-				<div class="gallery posts">
-					<PostList posts={latestPosts} />
-					<a class="all-posts" href="/archive/">
-						All posts <Icon icon="arrow-right" size="1.2em" />
-					</a>
 				</div>
 			</section>
 		</main>
@@ -175,9 +157,6 @@ const latestPosts = (await getPosts()).slice(0, 3);
 		z-index: -1;
 	}
 
-	.with-background.bg-variant::before {
-		--hero-bg: var(--bg-image-subtle-1);
-	}
 
 	.section-header {
 		justify-self: center;
@@ -223,24 +202,5 @@ const latestPosts = (await getPosts()).slice(0, 3);
 		.cta {
 			grid-area: cta;
 		}
-	}
-
-	/* ====================================================== */
-	.posts {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-		max-width: 50rem;
-		width: 100%;
-		justify-self: center;
-	}
-
-	.all-posts {
-		align-self: flex-end;
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-family: var(--font-brand);
-		text-decoration: none;
 	}
 </style>

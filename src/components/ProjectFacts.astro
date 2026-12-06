@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	facts: NonNullable<CollectionEntry<'projects'>['data']['facts']>;
+}
+
+const { facts } = Astro.props;
+
+const rows = [
+	['My role', facts.role],
+	['Engine & tech', facts.engine?.join(', ')],
+	['Platforms', facts.platforms?.join(', ')],
+	['Year', facts.year?.toString()],
+	['Status', facts.status],
+	['Team', facts.team],
+].filter((row): row is [string, string] => Boolean(row[1]));
+---
+
+{
+	rows.length > 0 && (
+		<aside class="facts" aria-label="Project facts">
+			<dl>
+				{rows.map(([label, value]) => (
+					<div>
+						<dt>{label}</dt>
+						<dd>{value}</dd>
+					</div>
+				))}
+			</dl>
+		</aside>
+	)
+}
+
+<style>
+	.facts {
+		padding: 1.5rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem;
+		background: var(--gradient-subtle);
+		box-shadow: var(--shadow-sm);
+	}
+
+	dl {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		margin: 0;
+	}
+
+	dt {
+		font-family: var(--font-brand);
+		font-size: var(--text-sm);
+		color: var(--gray-400);
+	}
+
+	dd {
+		margin: 0.15rem 0 0;
+		color: var(--gray-0);
+	}
+</style>

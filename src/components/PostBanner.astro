@@ -1,11 +1,10 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/posts';
+import { formatDate, type Post } from '../lib/posts';
 import CallToAction from './CallToAction.astro';
 import Icon from './Icon.astro';
 
 interface Props {
-	post: CollectionEntry<'posts'>;
+	post: Post;
 }
 
 const { title, date, excerpt, banner, actions } = Astro.props.post.data;

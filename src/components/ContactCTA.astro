@@ -1,15 +1,30 @@
 ---
 import { SITE } from '../consts';
+import { getCvUrl } from '../lib/cv';
 import CallToAction from './CallToAction.astro';
 import Icon from './Icon.astro';
+
+// The CV button shows on every page with this block, as long as public/cv/ has a PDF,
+// so the site never links to a missing file.
+const cvUrl = getCvUrl();
 ---
 
 <aside>
 	<h2>Interested in working together?</h2>
-	<CallToAction href={`mailto:${SITE.email}`}>
-		Send Me a Message
-		<Icon icon="paper-plane-tilt" size="1.2em" />
-	</CallToAction>
+	<div class="actions">
+		<CallToAction href={`mailto:${SITE.email}`}>
+			Send Me a Message
+			<Icon icon="paper-plane-tilt" size="1.2em" />
+		</CallToAction>
+		{
+			cvUrl && (
+				<CallToAction href={cvUrl} variant="secondary" download>
+					Download my CV
+					<Icon icon="download-simple" size="1.2em" />
+				</CallToAction>
+			)
+		}
+	</div>
 </aside>
 
 <style>
@@ -29,6 +44,14 @@ import Icon from './Icon.astro';
 		font-size: var(--text-xl);
 		text-align: center;
 		max-width: 15ch;
+	}
+
+	/* With the CV button, the two buttons stack at equal width. */
+	.actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 1rem;
 	}
 
 	@media (min-width: 50em) {

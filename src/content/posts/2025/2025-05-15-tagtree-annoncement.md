@@ -1,6 +1,5 @@
 ---
 title: "TagTree: An hierarchical Tag System for Unity"
-date: 2025-05-15 13:00:00-0000
 categories: [announcement, my-tools, development, tools]
 excerpt: "Tired of all the limitations of Unity Tags? Try my tool/extension for better Unity tags!"
 banner:
