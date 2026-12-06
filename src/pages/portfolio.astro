@@ -33,7 +33,7 @@ const filters = Object.entries(PROJECT_TYPES)
 					))
 				}
 			</div>
-			<Grid variant="offset">
+			<Grid>
 				{
 					projects.map((project) => (
 						<li data-type={project.data.type}>
@@ -61,7 +61,6 @@ const filters = Object.entries(PROJECT_TYPES)
 		if (!types.includes(type)) type = '';
 		for (const item of items) item.hidden = Boolean(type) && item.dataset.type !== type;
 		for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === type));
-		grid.classList.toggle('filtered', Boolean(type));
 	}
 
 	group.hidden = false;
