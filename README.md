@@ -119,6 +119,7 @@ The project page text, in **Markdown**.
 - **Trailer:** a YouTube link in any format (`youtu.be/...`, `youtube.com/watch?v=...`). It's shown instead of the cover on the project page. The video must be **public or unlisted**: YouTube doesn't play *private* videos on other sites.
 - **Screenshots:** drop images (`.png`, `.jpg`, `.webp`) into the `screenshots/` folder. They appear as a gallery in file-name order, so number them (`01-`, `02-`…). The file name becomes the image description: `02-night-farming.png` → "night farming". Clicking one opens it full size.
 - **Hover clip:** a `hover.mp4` (or `hover.webm`) in the project folder plays muted while the card is hovered. It doesn't play on phones. Keep it short and light: 3–6 seconds, about 960px wide, no sound, under 2 MB.
+- **Card style:** project cards show their name over a dark fade at the bottom of the image. To show it in a bar below the image instead, set `CARD_LABEL` to `'caption'` in [`src/consts.ts`](src/consts.ts).
 - **Type:** decides which filter button shows the project and the badge on its card. The filter labels are set in `PROJECT_TYPES` in [`src/consts.ts`](src/consts.ts).
 - **Reordering:** `order` is a plain sort number, so you can use gaps (10, 20, 30) to make room for new projects later.
 - **Removing a project:** delete its folder.

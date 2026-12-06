@@ -43,5 +43,12 @@ export const PROJECT_TYPES = {
 	jam: 'Game Jam',
 } as const;
 
+/**
+ * How project cards show their name:
+ * - 'fade': over the bottom of the image, on a dark fade;
+ * - 'caption': in a bar below the image, so it never covers it.
+ */
+export const CARD_LABEL: 'fade' | 'caption' = 'fade';
+
 /** Builds a page title such as "About | Felipe Cavaco". */
 export const pageTitle = (title?: string) => (title ? `${title} | ${SITE.name}` : SITE.name);

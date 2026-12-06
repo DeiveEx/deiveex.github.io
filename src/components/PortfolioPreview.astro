@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { PROJECT_TYPES } from '../consts';
+import { CARD_LABEL, PROJECT_TYPES } from '../consts';
 
 interface Props {
 	project: CollectionEntry<'projects'>;
@@ -18,7 +18,7 @@ const clips = import.meta.glob<string>('/src/content/projects/*/hover.{mp4,webm}
 const clip = Object.entries(clips).find(([path]) => path.startsWith(`/src/content/projects/${id}/`))?.[1];
 ---
 
-<a class="card" href={`/portfolio/${id}/`} data-type={data.type}>
+<a class:list={['card', `label-${CARD_LABEL}`]} href={`/portfolio/${id}/`} data-type={data.type}>
 	<div class="media">
 		<Image
 			src={data.img}
@@ -28,8 +28,9 @@ const clip = Object.entries(clips).find(([path]) => path.startsWith(`/src/conten
 		/>
 		{clip && <video class="clip" data-src={clip} muted loop playsinline preload="none" aria-hidden="true" />}
 		<span class="badge">{PROJECT_TYPES[data.type]}</span>
+		{CARD_LABEL === 'fade' && <span class="title">{data.title}</span>}
 	</div>
-	<span class="title">{data.title}</span>
+	{CARD_LABEL === 'caption' && <span class="title">{data.title}</span>}
 </a>
 
 <script>
@@ -131,6 +132,19 @@ const clip = Object.entries(clips).find(([path]) => path.startsWith(`/src/conten
 		line-height: 1.3;
 	}
 
+	/* 'fade' label: the name sits on the bottom of the image over a dark fade. */
+	.label-fade .title {
+		grid-area: 1 / 1;
+		align-self: end;
+		z-index: 2;
+		flex: none;
+		padding: 3rem 1.25rem 0.875rem;
+		border-top: 0;
+		color: #fff;
+		background: linear-gradient(to top, rgba(5, 7, 12, 0.9), rgba(5, 7, 12, 0.6) 55%, transparent);
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+	}
+
 	@media (min-width: 50em) {
 		.card {
 			border-radius: 1.5rem;
@@ -138,6 +152,10 @@ const clip = Object.entries(clips).find(([path]) => path.startsWith(`/src/conten
 
 		.title {
 			padding: 1rem 1.5rem;
+		}
+
+		.label-fade .title {
+			padding: 4rem 1.5rem 1.1rem;
 		}
 	}
 </style>
