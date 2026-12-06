@@ -1,0 +1,27 @@
+---
+import CallToAction from '../components/CallToAction.astro';
+import Hero from '../components/Hero.astro';
+import { pageTitle } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pageTitle('Page Not Found')} description="Page not found. Your pixels are in another canvas.">
+	<main class="wrapper page">
+		<Hero title="Page Not Found" tagline="Sorry, but the page you were trying to view does not exist. Your pixels are in another canvas.">
+			<div class="home">
+				<CallToAction href="/">Back to the home page</CallToAction>
+			</div>
+		</Hero>
+	</main>
+</BaseLayout>
+
+<style>
+	.page {
+		padding-bottom: 5rem;
+	}
+
+	.home {
+		display: flex;
+		justify-content: center;
+	}
+</style>

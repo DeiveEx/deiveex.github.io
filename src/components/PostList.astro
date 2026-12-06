@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, postUrl } from '../lib/posts';
+
+interface Props {
+	posts: CollectionEntry<'posts'>[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="post-list">
+	{
+		posts.map(({ id, data }) => (
+			<li>
+				<a href={postUrl(id)}>
+					<span class="title">{data.title}</span>
+					<time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>
+					{data.excerpt && <span class="excerpt">{data.excerpt}</span>}
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.post-list {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		list-style: none;
+		padding: 0;
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1rem;
+		background: var(--gradient-subtle);
+		box-shadow: var(--shadow-sm);
+		text-decoration: none;
+		transition: box-shadow var(--theme-transition);
+	}
+
+	a:hover,
+	a:focus {
+		box-shadow: var(--shadow-md);
+	}
+
+	.title {
+		font-family: var(--font-brand);
+		font-size: var(--text-lg);
+		font-weight: 600;
+		color: var(--gray-0);
+	}
+
+	time {
+		font-size: var(--text-sm);
+		color: var(--gray-400);
+	}
+
+	.excerpt {
+		color: var(--gray-300);
+	}
+</style>

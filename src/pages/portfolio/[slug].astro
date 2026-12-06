@@ -1,0 +1,120 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+
+import CallToAction from '../../components/CallToAction.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import Hero from '../../components/Hero.astro';
+import Icon from '../../components/Icon.astro';
+import Pill from '../../components/Pill.astro';
+import { pageTitle } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+	entry: CollectionEntry<'projects'>;
+}
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects');
+	return projects.map((entry) => ({
+		params: { slug: entry.id },
+		props: { entry },
+	}));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={pageTitle(entry.data.title)} description={entry.data.description}>
+	<div class="stack gap-20">
+		<div class="stack gap-15">
+			<header>
+				<div class="wrapper stack gap-2">
+					<a class="back-link" href="/portfolio/">
+						<Icon icon="arrow-left" /> Portfolio
+					</a>
+					<Hero title={entry.data.title} align="start">
+						{
+							entry.data.tags.length > 0 && (
+								<div class="tags">
+									{entry.data.tags.map((t) => (
+										<Pill>{t}</Pill>
+									))}
+								</div>
+							)
+						}
+					</Hero>
+				</div>
+			</header>
+			<main class="wrapper">
+				<div class="stack gap-10 project">
+					<img class="cover" src={entry.data.img} alt={entry.data.img_alt || ''} />
+					<div class="prose" data-pagefind-body>
+						<Content />
+					</div>
+					{
+						entry.data.links.length > 0 && (
+							<div class="link-buttons">
+								{entry.data.links.map(({ label, url }) => (
+									<CallToAction href={url}>
+										{label}
+										<Icon icon="arrow-right" size="1.2em" />
+									</CallToAction>
+								))}
+							</div>
+						)
+					}
+				</div>
+			</main>
+		</div>
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	header {
+		padding-bottom: 2.5rem;
+		border-bottom: 1px solid var(--gray-800);
+	}
+
+	.back-link {
+		display: none;
+		text-decoration: 1px solid underline transparent;
+		text-underline-offset: 0.25em;
+		transition: text-decoration-color var(--theme-transition);
+	}
+
+	.back-link:hover,
+	.back-link:focus {
+		text-decoration-color: currentColor;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.project {
+		max-width: 65ch;
+		margin-inline: auto;
+	}
+
+	.cover {
+		width: 100%;
+		border-radius: 1.5rem;
+		box-shadow: var(--shadow-sm);
+		border: 1px solid var(--gray-800);
+	}
+
+	.prose {
+		font-size: var(--text-lg);
+	}
+
+	@media (min-width: 50em) {
+		.back-link {
+			display: block;
+			align-self: flex-start;
+		}
+	}
+</style>

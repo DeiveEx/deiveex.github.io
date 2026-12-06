@@ -1,9 +1,0 @@
-main:
-  - title: "Portfolio"
-    url: /portfolio/
-  - title: "About"
-    url: /about/
-  - title: "Archive"
-    url: /archive/
-  - title: "Categories"
-    url: /categories/

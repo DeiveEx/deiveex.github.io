@@ -1,0 +1,119 @@
+---
+import ContactCTA from '../components/ContactCTA.astro';
+import Hero from '../components/Hero.astro';
+import { pageTitle, SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pageTitle('About')} description={`About ${SITE.name}, ${SITE.description}`}>
+	<div class="stack gap-20">
+		<main class="wrapper about">
+			<Hero title="About" tagline="Thanks for stopping by! Here's a bit about me and my background.">
+				<img class="portrait" width="954" height="960" src={SITE.portrait} alt={`Photo of ${SITE.name}`} />
+			</Hero>
+
+			<section>
+				<h2 class="section-title">Background</h2>
+				<div class="content">
+					<p>
+						I'm a programmer with a strong focus on Game Development. My main tool of trade is
+						Unity/C#, but I also have experience working with other engines and languages, like
+						Unreal/C++ and Javascript.
+					</p>
+					<p>
+						I’ve been doing professional work in Game Development for around 5 years, but I’ve
+						previously worked with VR and Mobile App development as well.
+					</p>
+					<p>
+						I also like to participate in Game Jams from time to time and try my hand at Shader and
+						VFX development, which gives me a pretty solid understanding of other areas like 3D
+						modeling/animation and Tech Art.
+					</p>
+				</div>
+			</section>
+			<section>
+				<h2 class="section-title">Skills</h2>
+				<div class="content">
+					<ul>
+						<li>Unity & C#</li>
+						<li>Unreal & C++</li>
+						<li>
+							Desktop, Web, Mobile (Android & iOS) & Console (PS5, Xbox Series X/S, Nintendo Switch)
+							development
+						</li>
+						<li>OOP (Object Oriented Programming)</li>
+						<li>Agile/Scrum, Jira</li>
+						<li>Source Control with Git</li>
+						<li>Shaders (HLSL/GLSL & Graph-based tools), including Compute Shaders</li>
+						<li>Code Architecture and Code Reviews</li>
+					</ul>
+				</div>
+			</section>
+		</main>
+
+		<ContactCTA />
+	</div>
+</BaseLayout>
+
+<style>
+	.about {
+		display: flex;
+		flex-direction: column;
+		gap: 3.5rem;
+	}
+
+	.portrait {
+		margin-top: 1.5rem;
+		margin-inline: auto;
+		width: 16rem;
+		height: 16rem;
+		object-fit: cover;
+		border-radius: 50%;
+		box-shadow: var(--shadow-md);
+	}
+
+	section {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		color: var(--gray-200);
+	}
+
+	.section-title {
+		grid-column-start: 1;
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.content {
+		grid-column: 2 / 4;
+	}
+
+	.content p + p {
+		margin-top: 1rem;
+	}
+
+	.content ul {
+		padding-inline-start: 1.25rem;
+	}
+
+	.content li + li {
+		margin-top: 0.5rem;
+	}
+
+	@media (min-width: 50em) {
+		.about {
+			display: grid;
+			grid-template-columns: 1fr 60% 1fr;
+		}
+
+		.about > :global(:first-child) {
+			grid-column-start: 2;
+		}
+
+		section {
+			display: contents;
+			font-size: var(--text-lg);
+		}
+	}
+</style>

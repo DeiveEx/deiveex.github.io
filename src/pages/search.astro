@@ -1,0 +1,46 @@
+---
+import Hero from '../components/Hero.astro';
+import { pageTitle, SITE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={pageTitle('Search')} description={`Search the posts and projects of ${SITE.name}`}>
+	<main class="wrapper stack gap-10 page">
+		<Hero title="Search" align="start" />
+		<div id="search">
+			<noscript>Search needs JavaScript.</noscript>
+		</div>
+	</main>
+	<!-- Pagefind builds its index and UI into dist/pagefind/ after `astro build` (see the postbuild script). -->
+	<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+	<script is:inline src="/pagefind/pagefind-ui.js"></script>
+	<script is:inline>
+		window.addEventListener('DOMContentLoaded', () => {
+			const element = document.getElementById('search');
+			if (typeof PagefindUI === 'undefined') {
+				element.textContent =
+					'Search is only available on the built site (npm run build, then npm run preview).';
+				return;
+			}
+			new PagefindUI({ element, showSubResults: true, showImages: false, autofocus: true });
+		});
+	</script>
+</BaseLayout>
+
+<style>
+	.page {
+		max-width: 50rem;
+		padding-bottom: 5rem;
+		min-height: 60vh;
+	}
+
+	#search {
+		--pagefind-ui-font: var(--font-body);
+		--pagefind-ui-primary: var(--accent-regular);
+		--pagefind-ui-text: var(--gray-0);
+		--pagefind-ui-background: var(--gray-999);
+		--pagefind-ui-border: var(--gray-800);
+		--pagefind-ui-tag: var(--gray-900);
+		--pagefind-ui-border-radius: 0.75rem;
+	}
+</style>

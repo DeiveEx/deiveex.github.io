@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/posts';
+import CallToAction from './CallToAction.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+}
+
+const { title, date, excerpt, banner, actions } = Astro.props.post.data;
+
+// An image banner gets a dark overlay so the white text stays readable;
+// a color banner uses the color as is.
+const background = banner?.image
+	? `linear-gradient(rgba(0, 0, 0, ${banner.filter}), rgba(0, 0, 0, ${banner.filter})), url('${banner.image}') center / cover no-repeat`
+	: banner?.color;
+---
+
+<header class:list={['banner', { 'has-background': background }]} style={background ? { background } : undefined}>
+	<div class="wrapper stack gap-4 content">
+		<time datetime={date.toISOString()}>{formatDate(date)}</time>
+		<h1>{title}</h1>
+		{excerpt && <p class="excerpt">{excerpt}</p>}
+		{
+			actions.length > 0 && (
+				<div class="link-buttons">
+					{actions.map(({ label, url }) => (
+						<CallToAction href={url}>
+							{label}
+							<Icon icon="arrow-right" size="1.2em" />
+						</CallToAction>
+					))}
+				</div>
+			)
+		}
+	</div>
+</header>
+
+<style>
+	.banner {
+		padding-block: 2.5rem;
+		border-bottom: 1px solid var(--gray-800);
+	}
+
+	.has-background {
+		padding-block: 5rem;
+		color: #fff;
+		border-bottom: 0;
+		box-shadow: var(--shadow-md);
+	}
+
+	/* Same text column as the post body (.prose): 65ch at the prose font size, plus the wrapper padding. */
+	.content {
+		max-width: calc(65ch + 3rem);
+		font-size: var(--text-md);
+	}
+
+	h1 {
+		font-size: var(--text-3xl);
+		color: var(--gray-0);
+	}
+
+	.has-background h1 {
+		color: #fff;
+	}
+
+	time {
+		font-size: var(--text-sm);
+		color: var(--gray-400);
+	}
+
+	.has-background time {
+		color: rgba(255, 255, 255, 0.8);
+	}
+
+	.excerpt {
+		font-size: var(--text-lg);
+	}
+
+	@media (min-width: 50em) {
+		.has-background {
+			padding-block: 8rem;
+		}
+
+		h1 {
+			font-size: var(--text-4xl);
+		}
+	}
+</style>
