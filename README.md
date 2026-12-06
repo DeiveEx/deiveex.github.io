@@ -141,11 +141,12 @@ Each link is set only once there.
 
 ## Your CV
 
-The "Download my CV" button in the contact block on the home and about pages downloads **`public/cv/Felipe-Cavaco-CV.pdf`**.
+The "Download my CV" button in the contact block on the home and about pages offers the PDF in **`public/cv/`**.
 
-- To update the CV, replace that file, keeping the same name, and push.
-- The button only appears while the file exists, so the site never links to a missing CV.
-- To use another file name, change `cv` in `SITE` in [`src/consts.ts`](src/consts.ts).
+- **Any file name works.** If the folder has several PDFs, the one whose name sorts last is used, so date-prefixed names pick the newest: `2026-12-CV.pdf` wins over `2025-06-CV.pdf`. File dates aren't used.
+- **Visitors always save it as `Felipe-Cavaco-CV.pdf`.** That name is `cvDownloadName` in `SITE` in [`src/consts.ts`](src/consts.ts).
+- **The button only appears while the folder has a PDF.**
+- **Older PDFs left in the folder stay public** at their own URL. Delete the ones you don't want online.
 
 ## Page text
 

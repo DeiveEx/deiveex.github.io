@@ -1,7 +1,6 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { SITE } from '../consts';
+import { getCvUrl } from '../lib/cv';
 import CallToAction from './CallToAction.astro';
 import Icon from './Icon.astro';
 
@@ -10,10 +9,8 @@ interface Props {
 	cv?: boolean;
 }
 
-// The CV button only shows once the PDF exists in public/, so the site never links to a missing file.
-// Builds and the dev server run from the project root.
-const cvExists = existsSync(join(process.cwd(), 'public', SITE.cv));
-const showCv = Astro.props.cv && cvExists;
+// The CV button only shows when public/cv/ has a PDF, so the site never links to a missing file.
+const cvUrl = Astro.props.cv ? getCvUrl() : undefined;
 ---
 
 <aside>
@@ -24,8 +21,8 @@ const showCv = Astro.props.cv && cvExists;
 			<Icon icon="paper-plane-tilt" size="1.2em" />
 		</CallToAction>
 		{
-			showCv && (
-				<CallToAction href={SITE.cv} variant="secondary" download>
+			cvUrl && (
+				<CallToAction href={cvUrl} variant="secondary" download={SITE.cvDownloadName}>
 					Download my CV
 					<Icon icon="download-simple" size="1.2em" />
 				</CallToAction>
