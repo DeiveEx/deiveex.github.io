@@ -14,7 +14,7 @@ type: jam
 facts:
   role: "Gameplay, UI"
   engine: [Unity, C#, Blender]
-  platforms: [Web (Itch.io)]
+  platforms: [WebGL]
   year: 2024
   status: Released
 ---

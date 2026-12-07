@@ -17,7 +17,7 @@ trailer: https://www.youtube.com/watch?v=1MgV5WpKpB8
 facts:
   role: "Gameplay, UI, Networking/Multiplayer"
   engine: [Unity, C#, FMOD, Network For GameObjects (NGO)]
-  platforms: [PC (Steam)]
+  platforms: [PC]
   year: 2026
   status: Released
 ---

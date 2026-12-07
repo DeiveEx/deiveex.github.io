@@ -18,7 +18,6 @@ facts:
   role: "Director, Programmer, Concept Art"
   engine: [Unity, C#, Blender]
   status: In development
-  team: "5 people (Rising Tide Challenge trailer)"
 ---
 
 **Winner of the Rising Tide Challenge by Blue Ocean Games**

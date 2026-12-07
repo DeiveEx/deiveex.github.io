@@ -18,9 +18,10 @@ type: commercial
 facts:
   role: "Console Port"
   engine: [Unity, C#, Consoles SDKs]
-  platforms: [PC (Released), PS5 (Unreleased), Nintendo Switch (Unreleased), Xbox Series S/X (Unreleased)]
+  platforms: [PC, Mobile (Android/iOS), Consoles (Unreleased)]
   year: 2025
   status: Released
+  client: GFAL (Games For A Living)
 ---
 
 **A free-to-play turn-based hero battler that** combines features from collectible card games and multiplayer RPGs.

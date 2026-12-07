@@ -16,7 +16,6 @@ facts:
   engine: [Unreal, Blueprints]
   platforms: [PC (Itch.io)]
   year: 2023
-  status: Released
 ---
 
 Help the capybaras save the galaxy! A turn-based tactics game where your goal is to purify the planet by summoning plants.

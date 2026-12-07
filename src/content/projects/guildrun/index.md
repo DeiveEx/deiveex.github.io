@@ -18,6 +18,7 @@ facts:
   engine: [Unity, C#, FMOD, MixPanel]
   platforms: [PC (Steam)]
   status: In development
+  client: Leyline
 ---
 
 **Build a simple team into an unstoppable force and crush waves of monsters** in this PvE autobattler roguelike. No two runs feel the same as you bend heroes beyond their class roles and discover countless combinations and synergies. Seal the rifts at your own pace and uncover what tore them open.
