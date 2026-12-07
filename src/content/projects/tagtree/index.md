@@ -21,4 +21,10 @@ facts:
   status: Released
 ---
 
+# Summary
+
 TagTree is an **hierarchical Tag System for Unity**. Give as many tags as you like to any object (not only GameObjects!) and easily compare Tags at any level of the tree!
+
+# My Role
+
+I've developed the entire tool from scratch, focusing on ease of use and performance.
