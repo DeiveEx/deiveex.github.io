@@ -3,6 +3,7 @@ title: "Urban Wave Fighter"
 description: "Fight your opponent and push them out of the stage by smashing the ground and creating waves!"
 img: ./cover.png
 img_alt: "Urban Wave Fighter"
+trailer: https://www.youtube.com/watch?v=-QlMX-3NvS8
 order: 11
 tags:
   - Fighting

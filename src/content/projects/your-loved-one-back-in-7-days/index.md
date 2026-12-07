@@ -4,7 +4,7 @@ description: "Achieve love by making a \"simpatia\": a Brazilian ritual aimed at
 img: ./cover.jpg
 img_alt: "Your Loved One Back in 7 Days"
 trailer: https://youtu.be/Viy1HfxQA8c
-order: 6
+order: 7
 tags:
   - Game Jam
 links:

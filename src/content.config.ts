@@ -32,10 +32,17 @@ export const collections = {
 				type: z.enum(Object.keys(PROJECT_TYPES) as [keyof typeof PROJECT_TYPES]),
 				/** YouTube link (public or unlisted). Shown instead of the cover on the project page. */
 				trailer: z.string().url().optional(),
+				/**
+				 * Set for age-restricted trailers, which YouTube won't play inside other sites: the page then
+				 * shows the cover with a play button that opens the video on YouTube.
+				 */
+				trailer_restricted: z.boolean().default(false),
 				/** Optional facts box on the project page. Every field is optional. */
 				facts: z
 					.object({
 						role: z.string().optional(),
+						/** The studio or client the work was done for. */
+						client: z.string().optional(),
 						engine: z.array(z.string()).optional(),
 						platforms: z.array(z.string()).optional(),
 						year: z.number().int().optional(),

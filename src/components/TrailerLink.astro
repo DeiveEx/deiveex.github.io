@@ -1,0 +1,115 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { youtubeWatchUrl } from '../lib/youtube';
+import Icon from './Icon.astro';
+
+interface Props {
+	/** YouTube video id. */
+	id: string;
+	/** The project cover, shown as the video's thumbnail. */
+	cover: ImageMetadata;
+	title: string;
+}
+
+const { id, cover, title } = Astro.props;
+---
+
+<!--
+	For age-restricted trailers, which YouTube won't play inside other sites: the project cover
+	with a play button, opening the video on YouTube (in a new tab), where YouTube checks the age.
+-->
+<a class="trailer-link" href={youtubeWatchUrl(id)} target="_blank" rel="noopener" aria-label={`Watch the ${title} trailer on YouTube (opens in a new tab)`}>
+	<Image src={cover} alt="" widths={[640, 960, 1280, 1920]} sizes="(min-width: 50em) 60rem, 100vw" loading="eager" />
+	<span class="play" aria-hidden="true"><Icon icon="play" size="1.6rem" /></span>
+	<span class="label">
+		Watch the trailer on YouTube
+		<small>Age-restricted</small>
+	</span>
+</a>
+
+<style>
+	.trailer-link {
+		position: relative;
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		border-radius: 1.5rem;
+		border: 1px solid var(--gray-800);
+		box-shadow: var(--shadow-sm);
+		background: #000;
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.trailer-link :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: filter var(--theme-transition);
+	}
+
+	/* Darken the cover a little so the button and label stand out. */
+	.trailer-link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(5, 7, 12, 0.85), rgba(5, 7, 12, 0.15) 60%);
+	}
+
+	.play {
+		z-index: 1;
+		display: flex;
+		padding: 0.9rem 0.9rem 0.9rem 1.05rem;
+		border-radius: 999rem;
+		background: #e62117;
+		box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.5);
+		transition: transform var(--theme-transition);
+	}
+
+	.label {
+		position: absolute;
+		z-index: 1;
+		left: 1rem;
+		right: 1rem;
+		bottom: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		font-family: var(--font-brand);
+		font-size: var(--text-base);
+		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+	}
+
+	.label small {
+		font-family: var(--font-body);
+		font-size: var(--text-sm);
+		opacity: 0.85;
+	}
+
+	@media (min-width: 50em) {
+		.play {
+			padding: 1.4rem 1.4rem 1.4rem 1.6rem;
+		}
+
+		.label {
+			left: 1.5rem;
+			right: 1.5rem;
+			bottom: 1.25rem;
+			font-size: var(--text-lg);
+		}
+	}
+
+	.trailer-link:hover .play,
+	.trailer-link:focus-visible .play {
+		transform: scale(1.08);
+	}
+
+	.trailer-link:hover :global(img),
+	.trailer-link:focus-visible :global(img) {
+		filter: brightness(1.1);
+	}
+</style>

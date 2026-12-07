@@ -102,6 +102,7 @@ tags: [Roguelike, Multiplayer]
 trailer: https://youtu.be/...   # optional, see below
 facts:                # optional box next to the text; every line is optional
   role: "Lead programmer: combat, UI and tools"
+  client: "Studio or client name"
   engine: [Unity, C#]
   platforms: [PC (Steam), Nintendo Switch]
   year: 2025
@@ -116,7 +117,7 @@ The project page text, in **Markdown**.
 ```
 
 - **Cover image:** it's resized and compressed on its own, but never enlarged. Use images at least **1200px wide** so the cards look sharp.
-- **Trailer:** a YouTube link in any format (`youtu.be/...`, `youtube.com/watch?v=...`). It's shown instead of the cover on the project page. The video must be **public or unlisted**: YouTube doesn't play *private* videos on other sites.
+- **Trailer:** a YouTube link in any format (`youtu.be/...`, `youtube.com/watch?v=...`). It's shown instead of the cover on the project page. The video must be **public or unlisted**: YouTube doesn't play *private* videos on other sites. If the video is **age-restricted** (YouTube blocks those on other sites), add `trailer_restricted: true`: the page then shows the cover with a play button that opens the video on YouTube.
 - **Screenshots:** drop images (`.png`, `.jpg`, `.webp`) into the `screenshots/` folder. They appear as a gallery in file-name order, so number them (`01-`, `02-`…). The file name becomes the image description: `02-night-farming.png` → "night farming". Clicking one opens it full size.
 - **Hover clip:** a `hover.mp4` (or `hover.webm`) in the project folder plays muted while the card is hovered. It doesn't play on phones. Keep it short and light: 3–6 seconds, about 960px wide, no sound, under 2 MB.
 - **Card style:** project cards show their name over a dark fade at the bottom of the image. To show it in a bar below the image instead, set `CARD_LABEL` to `'caption'` in [`src/consts.ts`](src/consts.ts).

@@ -9,6 +9,7 @@ import Hero from '../../components/Hero.astro';
 import Icon from '../../components/Icon.astro';
 import Pill from '../../components/Pill.astro';
 import ProjectFacts from '../../components/ProjectFacts.astro';
+import TrailerLink from '../../components/TrailerLink.astro';
 import { pageTitle } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { youtubeEmbedUrl, youtubeId } from '../../lib/youtube';
@@ -59,7 +60,9 @@ if (trailer && !trailerId) {
 			<main class="wrapper">
 				<div class="stack gap-10 project">
 					{
-						trailerId ? (
+						trailerId && entry.data.trailer_restricted ? (
+							<TrailerLink id={trailerId} cover={entry.data.img} title={title} />
+						) : trailerId ? (
 							<iframe
 								class="media trailer"
 								src={youtubeEmbedUrl(trailerId)}
