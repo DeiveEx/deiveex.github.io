@@ -6,7 +6,7 @@ img_alt: "Salvador Video Bingo"
 trailer: https://youtube.com/shorts/_04lfNBoyiU?feature=share
 trailer_restricted: true
 order: 3
-featured: false
+featured: true
 tags:
   - Bingo
   - WebGL

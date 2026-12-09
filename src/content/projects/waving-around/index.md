@@ -3,7 +3,7 @@ title: "Waving Around"
 description: "Jump, stomp and create dangerous waves to defeat up to 4 of your friends locally or online in this cute competitive arena!"
 img: ./cover.jpg
 img_alt: "Waving Around"
-order: 5
+order: 4
 featured: true
 tags:
   - Party Game

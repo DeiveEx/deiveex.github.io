@@ -3,8 +3,8 @@ title: "TagTree"
 description: "TagTree is a hierarchical Tag System for Unity. Give as many tags as you like to any object and easily compare Tags at any level of the tree."
 img: ./cover.jpg
 img_alt: "TagTree: An hierarchical Tag system for Unity"
-order: 4
-featured: true
+order: 5
+featured: false
 tags:
   - Unity Tool
   - Gameplay System
