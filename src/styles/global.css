@@ -36,7 +36,7 @@
 		var(--gradient-stop-2),
 		var(--gradient-stop-3)
 	);
-	--gradient-accent-orange: linear-gradient(
+	--gradient-accent-2: linear-gradient(
 		150deg,
 		#67e8f9,
 		var(--accent-regular),

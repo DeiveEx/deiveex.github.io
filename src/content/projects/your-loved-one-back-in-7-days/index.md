@@ -4,7 +4,7 @@ description: "Achieve love by making a \"simpatia\": a Brazilian ritual aimed at
 img: ./cover.jpg
 img_alt: "Your Loved One Back in 7 Days"
 trailer: https://youtu.be/Viy1HfxQA8c
-order: 6
+order: 8
 tags:
   - Game Jam
 links:
@@ -14,9 +14,9 @@ type: jam
 facts:
   role: "Gameplay, UI"
   engine: [Unity, C#, Blender]
-  platforms: [Web (Itch.io)]
+  platforms: [WebGL]
   year: 2024
   status: Released
 ---
 
-Achieve love by making a "simpatia": a brazilian ritual aimed at bringing love, health or financial success
+Achieve love by making a "simpatia": a brazilian ritual aimed at bringing love, health or financial success.

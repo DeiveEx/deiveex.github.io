@@ -9,6 +9,7 @@ const { facts } = Astro.props;
 
 const rows = [
 	['My role', facts.role],
+	['Studio / Client', facts.client],
 	['Engine & tech', facts.engine?.join(', ')],
 	['Platforms', facts.platforms?.join(', ')],
 	['Year', facts.year?.toString()],

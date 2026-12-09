@@ -3,7 +3,7 @@ title: "Growing Horrors"
 description: "Winner of the Rising Tide Challenge by Blue Ocean Games. Grow bizarre plants, meet the deranged locals and fight for your survival in this horror farming simulator."
 img: ./cover.png
 img_alt: "Growing Horrors"
-order: 5
+order: 7
 featured: false
 tags:
   - Horror
@@ -18,7 +18,6 @@ facts:
   role: "Director, Programmer, Concept Art"
   engine: [Unity, C#, Blender]
   status: In development
-  team: "5 people (Rising Tide Challenge trailer)"
 ---
 
 **Winner of the Rising Tide Challenge by Blue Ocean Games**

@@ -20,3 +20,6 @@ export function youtubeId(url: string): string | undefined {
 
 /** Privacy-friendly embed URL: youtube-nocookie.com doesn't set cookies until the video is played. */
 export const youtubeEmbedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
+
+/** The video's page on YouTube, where YouTube itself handles things like age checks. */
+export const youtubeWatchUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;

@@ -18,6 +18,7 @@ export const iconPaths = {
 	'arrow-right': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M40 128h176m-72-72 72 72-72 72"/>`,
 	'arrow-up': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M128 216V40m-72 72 72-72 72 72"/>`,
 	'download-simple': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M128 144V32m-48 64 48 48 48-48M216 144v64a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-64"/>`,
+	play: `<path stroke="none" d="M232.4 114.5 88.3 26.4a16 16 0 0 0-24.3 13.7v175.8a16 16 0 0 0 24.3 13.7l144.1-88.1a15.8 15.8 0 0 0 0-27Z"/>`,
 	'arrow-left': `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="M216 128H40m72-72-72 72 72 72"/>`,
 	code: `<path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m64 88-48 40 48 40m128-80 48 40-48 40M160 40 96 216"/>`,
 	'microphone-stage': `<circle cx="168" cy="88" r="64" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="16" d="m213.3 133.3-90.6-90.6M100 156l-12 12m16.8-70.1L28.1 202.5a7.9 7.9 0 0 0 .8 10.4l14.2 14.2a7.9 7.9 0 0 0 10.4.8l104.6-76.7"/>`,
