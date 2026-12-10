@@ -20,6 +20,7 @@ facts:
   platforms: [PC (Discord)]
   status: Released
   client: Moku
+  year: 2025
 ---
 
 # Summary
