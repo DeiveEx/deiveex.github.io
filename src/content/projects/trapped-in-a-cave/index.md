@@ -22,7 +22,7 @@ facts:
 
 # Summary
 
-Cut the terrain to help the hero scape
+Cut the terrain to help the hero escape.
 
 # My Role
 
