@@ -6,10 +6,20 @@ import Hero from '../components/Hero.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
 import { PROJECT_TYPES, pageTitle, SITE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+import Index from './index.astro';
 
 // One filter button per type that has at least one project, in the order of PROJECT_TYPES.
+const typeOrder = Object.keys(PROJECT_TYPES);
+
+const projects = (await getCollection('projects'))
+	.sort((a, b) => {
+		let aCategory = typeOrder.indexOf(a.data.type);
+		let bCategory = typeOrder.indexOf(b.data.type);
+
+		// First sort by category then by order
+		return aCategory - bCategory || a.data.order - b.data.order
+	});
+
 const filters = Object.entries(PROJECT_TYPES)
 	.map(([type, label]) => ({ type, label, count: projects.filter((p) => p.data.type === type).length }))
 	.filter(({ count }) => count > 0);
