@@ -3,7 +3,7 @@ title: "Labyrinth Gang"
 description: "Capture teammates inside a labyrinth and then see who's got the best team in an epic final battle!"
 img: ./cover.jpg
 img_alt: "Labyrinth Gang"
-order: 7
+order: 101
 featured: false
 trailer: https://youtube.com/shorts/ub6dcM63hdk
 tags:

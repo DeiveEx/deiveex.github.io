@@ -3,7 +3,7 @@ title: "MokiPochi"
 description: "A small puzzle game for Discord where you have to combine matching objects to create bigger ones and get a high score."
 img: ./cover.jpg
 img_alt: "MokiPochi"
-order: 6
+order: 100
 featured: false
 tags:
   - Discord

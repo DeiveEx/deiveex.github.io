@@ -3,7 +3,7 @@ title: "Hinja"
 description: "Use your ninja abilities to reach the castle. Jump, wall jump and use your hook to reach new heights in this retro-looking platformer!"
 img: ./cover.jpg
 img_alt: "Hinja"
-order: 10
+order: 401
 tags:
   - Platformer
 links:

@@ -3,7 +3,7 @@ title: "Monster Trucking"
 description: "Win a Monster Truck race across mud tracks"
 img: ./cover.jpg
 img_alt: "Monster Trucking"
-order: 7
+order: 100
 featured: false
 trailer: https://youtube.com/shorts/Np8teW3auy0
 tags:

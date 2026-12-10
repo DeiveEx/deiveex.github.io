@@ -3,7 +3,7 @@ title: "Destroy The City"
 description: "Squeeze the paint to fill the bucket and unlock rewards"
 img: ./cover.jpg
 img_alt: "Destroy The City"
-order: 7
+order: 101
 featured: false
 trailer: https://youtube.com/shorts/TPF0z0DifDQ
 tags:

@@ -3,7 +3,7 @@ title: "BlobberHood"
 description: "To survive, Blobbers need your assistance! Explore and collect enough supplies to last until the next night."
 img: ./cover.png
 img_alt: "BlobberHood"
-order: 9
+order: 400
 tags:
   - Survival
   - RTS

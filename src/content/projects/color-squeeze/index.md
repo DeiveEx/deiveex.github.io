@@ -3,7 +3,7 @@ title: "Color Squeeze"
 description: "Squeeze the paint to fill the bucket and unlock rewards"
 img: ./cover.jpg
 img_alt: "Color Squeeze"
-order: 7
+order: 102
 featured: false
 trailer: https://youtube.com/shorts/8fb70AQCLOw
 tags:

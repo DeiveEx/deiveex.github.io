@@ -3,7 +3,7 @@ title: "Rescuenauts"
 description: "Help the capybaras save the galaxy! A turn-based tactics game where your goal is to purify the planet by summoning plants."
 img: ./cover.png
 img_alt: "Rescuenauts"
-order: 8
+order: 401
 tags:
   - Tactics
   - Turn-based

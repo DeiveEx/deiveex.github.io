@@ -4,7 +4,7 @@ description: "Fight your opponent and push them out of the stage by smashing the
 img: ./cover.png
 img_alt: "Urban Wave Fighter"
 trailer: https://www.youtube.com/watch?v=-QlMX-3NvS8
-order: 11
+order: 401
 tags:
   - Fighting
   - Multiplayer
