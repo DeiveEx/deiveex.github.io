@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PROJECT_TYPES } from './consts';
+import { PROJECT_STATUS } from './consts';
 
 const link = z.object({ label: z.string(), url: z.string() });
 
@@ -46,7 +47,7 @@ export const collections = {
 						engine: z.array(z.string()).optional(),
 						platforms: z.array(z.string()).optional(),
 						year: z.number().int().optional(),
-						status: z.enum(['Released', 'In development', 'Prototype']).optional(),
+						status: z.enum(PROJECT_STATUS).optional(),
 						team: z.string().optional(),
 					})
 					.optional(),
