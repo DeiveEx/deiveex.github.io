@@ -20,6 +20,16 @@ facts:
   status: In development
 ---
 
-**Winner of the Rising Tide Challenge by Blue Ocean Games**
+# Summary
+
+## **Winner of the Rising Tide Challenge by Blue Ocean Games**
 
 Grow bizarre plants, meet the deranged locals and fight for your survival in this **horror farming simulator**.
+
+# My Role
+
+I was responsible forcreating the concept of the game and program the main gameplay systems, such as:
+- Day/Night cycle
+- Plant Grow System
+- Switchable Tools/Weapons
+- Cutscene Systems
