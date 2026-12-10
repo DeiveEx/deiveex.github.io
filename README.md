@@ -96,7 +96,7 @@ description: "One plain-text sentence for the card and search engines."
 img: ./cover.jpg
 img_alt: "My Game"
 type: personal        # commercial | personal | tools | jam (used by the portfolio filter)
-order: 2              # position in the grid, lowest first. Projects are sorted first by type, then by order, so a "commercial" project always appears before a "game jam" project, even if both have order 1
+order: 2              # position in the grid, lowest first
 featured: true        # also show it in "Selected Work" on the home page (optional; keep 4 featured for an even grid)
 tags: [Roguelike, Multiplayer]
 trailer: https://youtu.be/...   # optional, see below
@@ -122,7 +122,7 @@ The project page text, in **Markdown**.
 - **Hover clip:** a `hover.mp4` (or `hover.webm`) in the project folder plays muted while the card is hovered. It doesn't play on phones. Keep it short and light: 3–6 seconds, about 960px wide, no sound, under 2 MB.
 - **Card style:** project cards show their name over a dark fade at the bottom of the image. To show it in a bar below the image instead, set `CARD_LABEL` to `'caption'` in [`src/consts.ts`](src/consts.ts).
 - **Type:** decides which filter button shows the project and the badge on its card. The filter labels are set in `PROJECT_TYPES` in [`src/consts.ts`](src/consts.ts).
-- **Reordering:** `order` is a plain sort number, so you can use gaps (10, 20, 30) to make room for new projects later. Projects are sorted first by type, then by order, so a "commercial" project always appears before a "game jam" project, even if both have order 1
+- **Reordering:** `order` is a plain sort number, so you can use gaps (10, 20, 30) to make room for new projects later.
 - **Removing a project:** delete its folder.
 
 ## Images in posts
