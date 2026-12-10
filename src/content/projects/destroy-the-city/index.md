@@ -4,7 +4,7 @@ description: "Squeeze the paint to fill the bucket and unlock rewards"
 img: ./cover.jpg
 img_alt: "Destroy The City"
 order: 7
-featured: true
+featured: false
 trailer: https://youtube.com/shorts/TPF0z0DifDQ
 tags:
   - Mobile
@@ -16,8 +16,9 @@ facts:
   role: "Gameplay Programmer"
   engine: [Unity, C#]
   platforms: [Mobile (Android & iOS)]
-  status: Unreleased
+  status: Prototype
   client: PlayX
+  year: 2021
 ---
 
 # Summary
